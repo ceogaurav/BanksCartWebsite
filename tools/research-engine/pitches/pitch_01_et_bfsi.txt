@@ -1,0 +1,30 @@
+STATUS: DRAFT / NOT APPROVED FOR SENDING — STRICTLY ON HOLD PENDING EXECUTIVE AUTHORIZATION
+TARGET PUBLICATION: The Economic Times (ET BFSI Bureau)
+BEAT: Banking, Monetary Policy & Retail Credit
+DATA ANCHOR: RBI Database on Indian Economy (WALR & EBLR Schedules)
+
+SUBJECT: Story Pitch: EBLR reset mechanics vs. 110 bps inter-lender spread dispersion (BanksCart Study)
+
+Dear [Journalist Name],
+
+I follow your reporting on monetary transmission and commercial bank asset-liability dynamics at ET BFSI.
+
+As the Reserve Bank of India maintains its policy stance, the BanksCart Financial Research Group conducted an empirical review of interest rate pass-through and inter-lender rate dispersion across India's scheduled commercial banks and retail mortgage lenders.
+
+Key findings grounded strictly in RBI DBIE returns and bank EBLR filings:
+• Benchmark vs. WALR Pass-Through: Under RBI's mandatory EBLR framework, banks repriced the benchmark portion of floating mortgages by the full 250 bps, while fresh rupee loan WALR rose by 186 bps (from 7.51% to 9.37%) and outstanding loan WALR rose by 128 bps across the tightening cycle (April 2022 to March 2024).
+• Cross-Sectional Spread Dispersion: While base EBLR spreads over repo remain anchored at ~2.15% to 2.65%, borrower credit tiers, LTV ratios, and lender category differences create up to a 110 bps rate divergence (comparing an ultra-prime 8.35% promotional floor at leading public sector banks for CIBIL ≥800 to 9.45% at standard card tiers).
+• The Balance Transfer Equation: On a median ₹50 Lakh, 20-year home loan, this 110 bps differential accounts for an exact ₹8,46,186.97 difference in cumulative interest, or a 78-month (6.5-year) tenure difference if monthly EMI payments are held constant at ₹42,917.65.
+• Data Integrity: Zero synthetic survey figures or customer PII. Based entirely on published RBI tables, statutory circulars, and double-precision amortization models.
+
+The complete research monograph, reproducible calculations, and bank-by-bank comparison tables are accessible at:
+https://www.bankscart.com/research
+
+Would you like an embargoed copy of the detailed spread tables and a briefing with our research team for your banking column?
+
+Warm regards,
+
+BanksCart Financial Research Group
+Corporate Communications Desk
+press@bankscart.com | https://www.bankscart.com/research
+New Delhi, India

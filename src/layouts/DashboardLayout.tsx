@@ -8,12 +8,17 @@ import { Menu, X } from 'lucide-react';
 
 interface DashboardLayoutProps {
     children: React.ReactNode;
-    activeTab: string;
-    setActiveTab: (tab: string) => void;
-    onLogout: () => void;
+    activeTab?: string;
+    setActiveTab?: (tab: string) => void;
+    onLogout?: () => void;
 }
 
-const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, activeTab, setActiveTab, onLogout }) => {
+const DashboardLayout: React.FC<DashboardLayoutProps> = ({
+    children,
+    activeTab = 'profile',
+    setActiveTab = () => {},
+    onLogout = () => {}
+}) => {
     const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
     // Modal States

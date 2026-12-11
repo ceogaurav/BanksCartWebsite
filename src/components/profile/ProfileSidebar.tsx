@@ -9,12 +9,16 @@ interface NavItemData {
 }
 
 interface ProfileSidebarProps {
-    activeTab: string;
-    setActiveTab: (tab: string) => void;
-    onLogout: () => void;
+    activeTab?: string;
+    setActiveTab?: (tab: string) => void;
+    onLogout?: () => void;
 }
 
-const ProfileSidebar: React.FC<ProfileSidebarProps> = ({ activeTab, setActiveTab, onLogout }) => {
+const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
+    activeTab = 'profile',
+    setActiveTab = () => {},
+    onLogout = () => {}
+}) => {
 
     const mainNav: NavItemData[] = [
         { id: 'profile', label: 'Profile Overview', icon: User },

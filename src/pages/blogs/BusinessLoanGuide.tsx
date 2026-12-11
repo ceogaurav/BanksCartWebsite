@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function BusinessLoanGuide() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Business-Loan-Guide";
+  const canonicalUrl = "https://www.bankscart.com/blog/business-loan-guide";
   const articleTitle = "The Ultimate 2026 Guide to Business Loan Options for Small Businesses in India";
   const articleDesc = "Comprehensive 2026 guide to Indian business loans: compare working capital (CC/OD), machinery term loans, CGTMSE collateral-free limits up to ₹5 Cr, and Mudra loans up to ₹20 Lakhs.";
 

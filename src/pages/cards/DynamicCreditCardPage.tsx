@@ -222,12 +222,12 @@ const DynamicCreditCardPage: React.FC<DynamicCreditCardPageProps> = ({ openApply
   return (
     <div className="min-h-screen bg-slate-50 font-sans pt-20 sm:pt-24 pb-16">
       <Helmet>
-        <title>{`${pageContent.title} | Compare & Apply Online - BanksCart`}</title>
+        <title>{`${pageContent.title} (2026) – Fees, Rewards & Apply Online | BanksCart`}</title>
         <meta 
           name="description" 
-          content={`Compare top ${pageContent.title} in India. Check eligibility, annual fees, reward structures, and apply 100% digitally on BanksCart.`} 
+          content={`Compare ${pageContent.title} in India for 2026. Check joining & annual fees, cashback, airport lounge access, reward rates & instant eligibility on BanksCart.`} 
         />
-        <link rel="canonical" href={`https://bankscart.com/cards/credit/${currentSlug}`} />
+        <link rel="canonical" href={`https://www.bankscart.com/cards/credit/${currentSlug}`} />
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}
         </script>

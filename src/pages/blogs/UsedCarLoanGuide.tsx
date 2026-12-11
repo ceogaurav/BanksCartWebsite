@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function UsedCarLoanGuide() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Used-Car-Loan-Guide";
+  const canonicalUrl = "https://www.bankscart.com/blog/used-car-loan-guide";
   const articleTitle = "How to Buy a Used Car With a Loan: The Complete Smart Buyer's Guide (2026)";
   const articleDesc = "Complete 2026 guide to pre-owned car loans in India: compare interest rates (11.5%+), bank valuation rules, RTO Form 29/30 transfer, and how to avoid dealer markups.";
 

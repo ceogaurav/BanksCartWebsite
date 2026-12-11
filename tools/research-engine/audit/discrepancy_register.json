@@ -1,0 +1,104 @@
+{
+  "governance_phase": "3.1.2A",
+  "audit_date": "2026-11-10",
+  "auditor_role": "Senior Financial Engineering Auditor & Numerical Specialist",
+  "governance_status": "NOT READY FOR PUBLICATION OR DISTRIBUTION",
+  "discrepancies": [
+    {
+      "id": "DISC-001",
+      "title": "Scenario B Additional Interest Discrepancy (₹33,47,398.82 vs ₹33,47,398.83)",
+      "affected_component": "tools/research-engine/amortization_engine.py & monograph drafts",
+      "mathematical_mechanism": "Subtraction of raw continuous unrounded totals (8,647,633.665009 - 5,300,234.840485 = 3,347,398.824525 -> rounds to ₹33,47,398.82) vs subtraction of individually rounded 2-decimal presentation figures (8,647,633.67 - 5,300,234.84 = ₹33,47,398.83).",
+      "expected_continuous_diff": 3347398.82,
+      "expected_displayed_diff": 3347398.83,
+      "divergence_rupees": 0.01,
+      "root_cause": "Rounding order dependency: round(A - B) != round(A) - round(B).",
+      "severity": "MEDIUM",
+      "remediation_status": "RECONCILED",
+      "proposed_action": "Retain both figures in documentation with explicit methodological notes defining Method 1 (continuous difference) and Method 2 (difference of rounded table entries)."
+    },
+    {
+      "id": "DISC-002",
+      "title": "Historical Baseline Schedule Month 239 Closing Balance Corruption",
+      "affected_component": "Historical research draft tables (archived in Phase 3.1.2 audit)",
+      "mathematical_mechanism": "Archived spreadsheet Month 239 closing balance was recorded as ₹42,734.62 instead of correct continuous value ₹42,916.49.",
+      "expected_value": 42916.49,
+      "historical_value": 42734.62,
+      "divergence_rupees": -181.87,
+      "root_cause": "Manual spreadsheet edit or formula break in historical draft data.",
+      "severity": "HIGH",
+      "remediation_status": "AUDITED_AND_PRESERVED",
+      "proposed_action": "Preserve historical records intact in Phase 3.1.2 audit report; production and reference engines compute verified continuous schedule."
+    },
+    {
+      "id": "DISC-003",
+      "title": "Historical Elevated Schedule Month 316 Closing Balance Corruption",
+      "affected_component": "Historical research draft tables (archived in Phase 3.1.2 audit)",
+      "mathematical_mechanism": "Archived spreadsheet Month 316 closing balance was recorded as ₹84,746.74 instead of correct continuous value ₹84,655.66.",
+      "expected_value": 84655.66,
+      "historical_value": 84746.74,
+      "divergence_rupees": 91.08,
+      "root_cause": "Manual spreadsheet edit or formula break in historical draft data.",
+      "severity": "HIGH",
+      "remediation_status": "AUDITED_AND_PRESERVED",
+      "proposed_action": "Preserve historical records intact in Phase 3.1.2 audit report; production and reference engines compute verified continuous schedule."
+    },
+    {
+      "id": "DISC-004",
+      "title": "Convention A vs Convention B Monthly Paise Accumulation Divergence",
+      "affected_component": "tools/research-engine/audit/decimal_reference_engine.py",
+      "mathematical_mechanism": "In Convention A (continuous balance), Scenario B additional interest is ₹33,47,398.83 (Method 2). In Convention B (discrete monthly transaction ledger in paise), additional interest is ₹33,47,398.37 due to accumulation of 318 monthly 1-paisa rounding truncations.",
+      "convention_a_additional_interest": 3347398.83,
+      "convention_b_additional_interest": 3347398.37,
+      "divergence_rupees": 0.46,
+      "root_cause": "Discrete monthly ledger transaction rounding (CBS standard) vs continuous mathematical interest accrual.",
+      "severity": "MEDIUM",
+      "remediation_status": "DOCUMENTED_DECISION_REQUIRED",
+      "proposed_action": "Present project owner with explicit convention choice: Convention A (standard financial analytical benchmark) vs Convention B (core banking system transaction ledger standard)."
+    },
+    {
+      "id": "DISC-005",
+      "title": "Silent Termination and Negative Amortization Vulnerability (1500-Month Iteration Cap)",
+      "affected_component": "tools/research-engine/amortization_engine.py:calculate_fixed_payment_tenure()",
+      "mathematical_mechanism": "When fixed_monthly_payment <= principal * monthly_rate, loan balance grows or stagnates indefinitely. Engine iterates up to 1,500 months and silently terminates returning discrete_months: 1500 with unpaid balance in billions of rupees.",
+      "expected_behavior": "Raise NonAmortizingLoanError before loop execution or return structured non-amortizing error object.",
+      "actual_behavior": "Silently returns 1,500 months and massive unpaid balance.",
+      "severity": "CRITICAL",
+      "remediation_status": "IMPLEMENTED_IN_REFERENCE_ENGINE",
+      "proposed_action": "Add guard check in production calculate_fixed_payment_tenure() once Phase 3.1.2A remediation is formally approved."
+    },
+    {
+      "id": "DISC-006",
+      "title": "Python Optimized Mode (-O) Bytecode Assertion Elimination",
+      "affected_component": "tools/research-engine/amortization_engine.py:run_verification_tests()",
+      "mathematical_mechanism": "Test suite relies exclusively on Python 'assert' statements. Under 'python3 -O', the compiler completely strips AST assert statements, causing tests to report 'ALL AMORTIZATION VERIFICATION TESTS PASSED (100% ACCURACY)!' with zero assertions executed.",
+      "expected_behavior": "Reject execution under -O mode or use explicit condition checks raising custom AssertionError.",
+      "actual_behavior": "Silent pass with zero executed checks.",
+      "severity": "CRITICAL",
+      "remediation_status": "IMPLEMENTED_IN_REFERENCE_ENGINE",
+      "proposed_action": "Introduce if not __debug__: raise RuntimeError(...) or verify() helper in production test suite."
+    },
+    {
+      "id": "DISC-007",
+      "title": "Missing Input Boundary Validation",
+      "affected_component": "tools/research-engine/amortization_engine.py:calculate_emi(), calculate_fixed_payment_tenure()",
+      "mathematical_mechanism": "Functions accept zero rate (crashes ZeroDivisionError), zero tenure (crashes ZeroDivisionError), negative inputs (silently computes negative EMIs), and non-finite floats (returns NaN/Inf).",
+      "expected_behavior": "Validate inputs at function entry, handle zero-interest cleanly (EMI = P/n), and reject invalid/non-finite inputs with descriptive exceptions.",
+      "actual_behavior": "Uncontrolled crashes or silent garbage outputs.",
+      "severity": "HIGH",
+      "remediation_status": "IMPLEMENTED_IN_REFERENCE_ENGINE",
+      "proposed_action": "Port validate_loan_inputs() from reference engine into production engine upon approval."
+    },
+    {
+      "id": "DISC-008",
+      "title": "Display Reconciliation Inconsistencies in Continuous Float Schedule Tables",
+      "affected_component": "tools/research-engine/datasets/amortization_tables_audit.json",
+      "mathematical_mechanism": "Because internal float balances are unrounded continuous numbers while table values are rounded to 2 decimal places, row-level checking of (opening - principal_paid == closing) fails by 1 paisa on 81 out of 318 rows for Scenario B at strict 0.0001 tolerance. Production engine concealed this with a loose '< 0.02' tolerance.",
+      "expected_behavior": "Under Convention A: Document that table numbers are display-rounded continuous values. Under Convention B: Ledger entries are 100% strictly balanced to 0.000000 paise.",
+      "actual_behavior": "Production engine used loose tolerance < 0.02 to mask display rounding divergence.",
+      "severity": "MEDIUM",
+      "remediation_status": "DOCUMENTED_DECISION_REQUIRED",
+      "proposed_action": "Clarify schedule semantics in documentation and metadata: if Convention A, note that columns are display projections of unrounded states; if Convention B, entries are exact currency ledger debits."
+    }
+  ]
+}

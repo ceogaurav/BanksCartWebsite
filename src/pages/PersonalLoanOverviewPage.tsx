@@ -1403,7 +1403,7 @@ export const PersonalLoanOverviewPage: React.FC<PersonalLoanOverviewPageProps> =
             </Link>
 
             <Link
-              to="/loans/home"
+              to="/loans/home-loan"
               className="bg-white p-5 rounded-2xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all group"
             >
               <div className="font-bold text-sm text-slate-900 group-hover:text-blue-900 flex items-center justify-between">

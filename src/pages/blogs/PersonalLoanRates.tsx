@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function PersonalLoanRates() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Personal-Loan-Rates";
+  const canonicalUrl = "https://www.bankscart.com/blog/personal-loan-rates";
   const articleTitle = "Latest Personal Loan Interest Rates 2026: Compare Top 20 Banks in India";
   const articleDesc = "Comprehensive comparison of 2026 personal loan interest rates (starting 9.90% p.a.) across SBI, HDFC, ICICI, Axis, Kotak, and Bank of Baroda. Compare processing fees and CIBIL eligibility.";
 

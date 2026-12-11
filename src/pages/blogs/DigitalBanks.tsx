@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function DigitalBanks() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Digital-Banks";
+  const canonicalUrl = "https://www.bankscart.com/blog/digital-banks";
   const articleTitle = "Top Digital Banks & Neobanks in India (2026 In-Depth Review)";
   const articleDesc = "Explore the best digital banks and neobanks in India: Jupiter, Fi Money, Niyo, and RazorpayX. Learn how RBI regulations, bank partnerships, and DICGC ₹5 Lakh deposit insurance keep your funds safe.";
 

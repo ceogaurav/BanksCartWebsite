@@ -50,7 +50,7 @@ const WaysToImproveCibilPage: React.FC = () => {
 
   const pageTitle = "10 Proven Ways to Improve CIBIL Score Fast in 2026 | BanksCart";
   const pageDescription = "Learn 10 actionable, expert strategies to improve your CIBIL score from 600 to 750+. Understand credit utilization, dispute rectifications, and timeline milestones.";
-  const canonicalUrl = "https://bankscart.com/credit-report/ways-to-improve-your-cibil-score";
+  const canonicalUrl = "https://www.bankscart.com/credit-report/ways-to-improve-your-cibil-score";
 
   const schemaJsonLd = {
     "@context": "https://schema.org",
@@ -63,9 +63,9 @@ const WaysToImproveCibilPage: React.FC = () => {
         "description": pageDescription,
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://bankscart.com/#website",
+          "@id": "https://www.bankscart.com/#website",
           "name": "BanksCart",
-          "url": "https://bankscart.com"
+          "url": "https://www.bankscart.com"
         }
       },
       {
@@ -75,13 +75,13 @@ const WaysToImproveCibilPage: React.FC = () => {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://bankscart.com/"
+            "item": "https://www.bankscart.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Credit Score",
-            "item": "https://bankscart.com/credit-score"
+            "item": "https://www.bankscart.com/credit-score"
           },
           {
             "@type": "ListItem",

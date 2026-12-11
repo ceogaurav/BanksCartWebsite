@@ -1,0 +1,120 @@
+{
+  "audit_phase": "3.1.2A.1",
+  "audit_title": "BanksCart Forensic Discrepancy Register (Phase 3.1.2A.1 Correction Addendum)",
+  "governance_status": "NOT READY FOR PUBLICATION OR DISTRIBUTION",
+  "auditor_role": "Senior Financial Engineering Auditor & QA Specialist",
+  "discrepancies": [
+    {
+      "id": "DISC-001",
+      "title": "Scenario B Additional Interest Rounding Order Discrepancy (₹33,47,398.82 vs ₹33,47,398.83)",
+      "affected_components": [
+        "tools/research-engine/amortization_engine.py",
+        "design-system/bankscart/PHASE-3-FINAL-MONOGRAPH.md"
+      ],
+      "mathematical_mechanism": "Subtraction of raw continuous unrounded totals (8,647,633.665009... - 5,300,234.840485... = 3,347,398.824525... -> rounds to ₹33,47,398.82) versus subtraction of 2-decimal rounded headline figures (8,647,633.67 - 5,300,234.84 = ₹33,47,398.83).",
+      "method_1_raw_continuous_diff": "3347398.82",
+      "method_2_displayed_totals_diff": "3347398.83",
+      "divergence_rupees": "0.01",
+      "nature_of_divergence": "Mathematical rounding order artifact (round(A - B) vs round(A) - round(B)). Both are mathematically sound within their respective operations.",
+      "resolution_status": "Reproduced. Owner decision pending on publication reporting convention."
+    },
+    {
+      "id": "DISC-002",
+      "title": "Historical Schedule Month 239 Closing Balance Internal Discrepancy",
+      "affected_components": [
+        "Historical draft schedule data (archived in Phase 3.1.2 audit)"
+      ],
+      "mathematical_mechanism": "In Month 239 of the historical draft schedule, opening balance was ₹25,40,224.16, interest was ₹20,004.27, principal paid was ₹22,913.38, and payment was ₹42,917.65. Stated closing balance was ₹25,17,128.91, whereas mathematically expected closing balance (Opening - Principal) was ₹25,17,310.78.",
+      "historical_opening_balance": "2540224.16",
+      "historical_interest": "20004.27",
+      "historical_principal": "22913.38",
+      "historical_payment": "42917.65",
+      "historical_stated_closing_balance": "2517128.91",
+      "mathematically_expected_closing_balance": "2517310.78",
+      "internal_discrepancy_rupees": "-181.87",
+      "origin_determination": "UNDETERMINED (historical artifact preserved; origin not inferred without new primary evidence).",
+      "correction_applied": "Corrected earlier Phase 3.1.2A audit text which erroneously cited ₹42,734.62 / ₹42,916.49.",
+      "resolution_status": "Documented. Historical evidence corrected. Origin UNDETERMINED."
+    },
+    {
+      "id": "DISC-003",
+      "title": "Historical Schedule Month 316 Closing Balance Internal Discrepancy",
+      "affected_components": [
+        "Historical draft schedule data (archived in Phase 3.1.2 audit)"
+      ],
+      "mathematical_mechanism": "In Month 316 of the historical draft schedule, opening balance was ₹1,26,488.75, interest was ₹996.10, principal paid was ₹41,921.55, and payment was ₹42,917.65. Stated closing balance was ₹84,658.28, whereas mathematically expected closing balance (Opening - Principal) was ₹84,567.20.",
+      "historical_opening_balance": "126488.75",
+      "historical_interest": "996.10",
+      "historical_principal": "41921.55",
+      "historical_payment": "42917.65",
+      "historical_stated_closing_balance": "84658.28",
+      "mathematically_expected_closing_balance": "84567.20",
+      "internal_discrepancy_rupees": "91.08",
+      "origin_determination": "UNDETERMINED (historical artifact preserved; origin not inferred without new primary evidence).",
+      "correction_applied": "Corrected earlier Phase 3.1.2A audit text which erroneously cited ₹84,746.74 / ₹84,655.66.",
+      "resolution_status": "Documented. Historical evidence corrected. Origin UNDETERMINED."
+    },
+    {
+      "id": "DISC-004",
+      "title": "Convention A versus Convention B Monthly Quantization Accumulation Divergence",
+      "affected_components": [
+        "tools/research-engine/audit/phase-3.1.2A.1/decimal_reference_engine_v2.py"
+      ],
+      "mathematical_mechanism": "In Convention A (Full-precision monthly reducing-balance recurrence with display rounding), Scenario B additional interest is ₹33,47,398.83 (Method 2). In Convention B (Monthly paise-quantized ledger recurrence), additional interest is ₹33,47,398.37 due to 318 discrete transaction-level paise roundings.",
+      "convention_a_additional_interest": "3347398.83",
+      "convention_b_additional_interest": "3347398.37",
+      "divergence_rupees": "0.46",
+      "terminology_correction": "Removed unsupported 'CBS-standard' and 'Core Banking standard' claims. Convention B is strictly a defined mathematical calculation convention.",
+      "resolution_status": "Documented. Terminology corrected. Owner decision pending on calculation convention."
+    },
+    {
+      "id": "DISC-005",
+      "title": "Negative Amortization and Safety Horizon Loop Termination Vulnerability",
+      "affected_components": [
+        "tools/research-engine/amortization_engine.py:calculate_fixed_payment_tenure()"
+      ],
+      "mathematical_mechanism": "When payment <= monthly interest, the loan is mathematically non-amortizing. The production engine loops up to 1,500 months and silently terminates returning discrete_months: 1500 with massive unpaid debt. Furthermore, it did not distinguish between impossible amortization and slow amortization exceeding a horizon limit.",
+      "production_engine_status": "Production defect OPEN.",
+      "reference_engine_status": "Reference defect FIXED AND TESTED in Decimal Reference Engine V2 (strictly separates NonAmortizingLoanError from RepaymentHorizonExceededError).",
+      "resolution_status": "Production defect OPEN. Reference defect FIXED AND TESTED."
+    },
+    {
+      "id": "DISC-006",
+      "title": "Python Optimized Mode (-O) Bytecode Assertion Elimination",
+      "affected_components": [
+        "tools/research-engine/amortization_engine.py:run_verification_tests()"
+      ],
+      "mathematical_mechanism": "Production test suite uses bare Python 'assert' statements, which the Python bytecode compiler eliminates under 'python3 -O', resulting in false 100% test pass reports without executing any assertions.",
+      "production_engine_status": "Production defect OPEN.",
+      "reference_engine_status": "Reference defect FIXED AND TESTED (reference test suites use custom verification functions that remain 100% active under python -O).",
+      "resolution_status": "Production defect OPEN. Reference defect FIXED AND TESTED."
+    },
+    {
+      "id": "DISC-007",
+      "title": "Input Boundary Validation and Type Integrity Defects",
+      "affected_components": [
+        "tools/research-engine/amortization_engine.py",
+        "tools/research-engine/audit/decimal_reference_engine.py (V1)"
+      ],
+      "mathematical_mechanism": "Production engine crashes on zero rate and zero tenure, silently accepts negative/NaN inputs. Earlier reference engine V1 silently truncated Decimal('240.5') to 240, accepted boolean True as 1 month, crashed on zero-rate fixed payment tenure, and silently fell into Convention B on invalid convention inputs.",
+      "production_engine_status": "Production defect OPEN.",
+      "reference_engine_status": "Reference defect FIXED AND TESTED in Decimal Reference Engine V2 (28 edge cases verified with 100% pass rate).",
+      "resolution_status": "Production defect OPEN. Reference defect FIXED AND TESTED."
+    },
+    {
+      "id": "DISC-008",
+      "title": "Display-Rounded Schedule Row Reconciliation Drift",
+      "affected_components": [
+        "tools/research-engine/datasets/amortization_tables_audit.json"
+      ],
+      "mathematical_mechanism": "Under Convention A (full-precision continuous variables), displaying rounded values leads to display-level reconciliation mismatches (round(op - prin, 2) != cl): 71 rows in Scenario A 9.45% (318 rows), 81 rows in Scenario B 9.45% (318 rows), and 52 rows in Scenario B 8.35% (240 rows). In internal math, balance is conserved to 10^-50. In Convention B, exactly 0 mismatches exist across all rows.",
+      "scenario_a_945_closing_mismatches": 71,
+      "scenario_a_945_payment_mismatches": 56,
+      "scenario_b_945_closing_mismatches": 81,
+      "scenario_b_835_closing_mismatches": 52,
+      "convention_b_mismatches": 0,
+      "nature_of_divergence": "Display rounding projection artifact, not internal mathematical failure.",
+      "resolution_status": "Reproduced. Display rounding nature documented. Owner decision pending."
+    }
+  ]
+}

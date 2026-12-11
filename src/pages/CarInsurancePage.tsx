@@ -214,7 +214,7 @@ const CarInsurancePage: React.FC<CarInsurancePageProps> = ({ openApplyModal }) =
           name="description" 
           content="Compare car insurance quotes online from HDFC ERGO, ICICI Lombard, Tata AIG & Bajaj Allianz. Up to 50% NCB discount, 5,000+ cashless garages & instant 2-minute policy issuance." 
         />
-        <link rel="canonical" href="https://bankscart.com/insurance/car" />
+        <link rel="canonical" href="https://www.bankscart.com/insurance/car" />
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}
         </script>

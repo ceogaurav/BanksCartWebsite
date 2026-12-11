@@ -215,8 +215,8 @@ function calculateHomeLoanEMI(principal, annualRate, tenureYears) {
 }
 
 const HomeLoanPage = ({ openApplyModal }) => {
-  const pageTitle = "Home Loan Interest Rates 2026: Compare Top Banks & Apply | BanksCart";
-  const pageDescription = "Compare home loan interest rates starting from 8.00% p.a. from SBI, HDFC, ICICI & more. Check eligibility, calculate EMI, and apply online with BanksCart.";
+  const pageTitle = "Home Loan Interest Rates 2026 (From 8.00% p.a.) – Compare SBI, HDFC, ICICI | BanksCart";
+  const pageDescription = "Compare 2026 home loan rates starting at 8.00% p.a. from SBI, HDFC, ICICI & BoB. Calculate EMI, check PMAY/LTV eligibility & save up to ₹7.7L on transfer.";
   const canonicalUrl = "https://www.bankscart.com/loans/home-loan";
 
   // Structured Data Schemas (Preserved & Enhanced)

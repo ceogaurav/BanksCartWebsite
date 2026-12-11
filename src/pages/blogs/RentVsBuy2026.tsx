@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function RentVsBuy2026() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Rent-Vs-Buy-2026";
+  const canonicalUrl = "https://www.bankscart.com/blog/rent-vs-buy-2026";
   const articleTitle = "Rent vs Buy Debate: 2026 Financial Model & Opportunity Cost Analysis";
   const articleDesc = "The mathematical verdict on renting vs buying a home in India in 2026. Compare rental yields (2.5%-3.5%), mortgage interest (8.5%+), equity SIP returns, and property appreciation.";
 

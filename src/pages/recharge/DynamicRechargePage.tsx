@@ -286,7 +286,7 @@ const DynamicRechargePage: React.FC = () => {
   });
 
   // Canonical & SEO Data
-  const canonicalUrl = `https://bankscart.com/recharge${activeKey === 'overview' ? '' : `/${activeKey}`}`;
+  const canonicalUrl = `https://www.bankscart.com/recharge${activeKey === 'overview' ? '' : `/${activeKey}`}`;
   const schemaJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -298,9 +298,9 @@ const DynamicRechargePage: React.FC = () => {
         "description": activeContent.metaDescription,
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://bankscart.com/#website",
+          "@id": "https://www.bankscart.com/#website",
           "name": "BanksCart",
-          "url": "https://bankscart.com"
+          "url": "https://www.bankscart.com"
         }
       },
       {
@@ -310,10 +310,10 @@ const DynamicRechargePage: React.FC = () => {
         "provider": {
           "@type": "Organization",
           "name": "BanksCart",
-          "url": "https://bankscart.com"
+          "url": "https://www.bankscart.com"
         },
         "areaServed": "IN",
-        "termsOfService": "https://bankscart.com/terms"
+        "termsOfService": "https://www.bankscart.com/terms"
       },
       {
         "@type": "BreadcrumbList",
@@ -322,13 +322,13 @@ const DynamicRechargePage: React.FC = () => {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://bankscart.com/"
+            "item": "https://www.bankscart.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Recharge & Bill Payments",
-            "item": "https://bankscart.com/recharge"
+            "item": "https://www.bankscart.com/recharge"
           },
           ...(activeKey !== 'overview' ? [{
             "@type": "ListItem",

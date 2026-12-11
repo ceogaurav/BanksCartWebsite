@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function EMIExplained() {
-  const canonicalUrl = "https://www.bankscart.com/blog/EMI-Explained";
+  const canonicalUrl = "https://www.bankscart.com/blog/emi-explained";
   const articleTitle = "What is EMI? Mathematical Calculations, Amortization & Impact (2026)";
   const articleDesc = "Master EMI fundamentals: understand the exact mathematical formula, how loan amortization shifts from interest-heavy to principal-heavy, and the reducing balance advantage.";
 

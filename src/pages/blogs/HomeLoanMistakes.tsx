@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function HomeLoanMistakes() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Home-Loan-Mistakes";
+  const canonicalUrl = "https://www.bankscart.com/blog/home-loan-mistakes";
   const articleTitle = "Top 10 Costly Mistakes to Avoid When Applying for a Home Loan in India (2026)";
   const articleDesc = "Avoid major mortgage mistakes: discover how to protect your CIBIL score, calculate real FOIR, verify RERA compliance, manage down payments, and save lakhs on interest.";
 

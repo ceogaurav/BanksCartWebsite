@@ -230,7 +230,7 @@ const MutualFundsPage: React.FC<MutualFundsPageProps> = ({ openApplyModal }) => 
           name="description" 
           content="Invest in 2,500+ direct mutual funds with zero distributor commission fees. Compare top-ranked Large Cap, Flexi Cap, Mid Cap, and ELSS Tax Saver funds with live SIP compounding calculator." 
         />
-        <link rel="canonical" href="https://bankscart.com/investment/mutual-funds" />
+        <link rel="canonical" href="https://www.bankscart.com/investment/mutual-funds" />
       </Helmet>
 
       {/* Breadcrumb Navigation */}

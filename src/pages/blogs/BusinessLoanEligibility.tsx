@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function BusinessLoanEligibility() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Business-Loan-Eligibility";
+  const canonicalUrl = "https://www.bankscart.com/blog/business-loan-eligibility";
   const articleTitle = "How to Improve Business Loan Eligibility Fast: 8 SME Approval Fixes (2026)";
   const articleDesc = "The ultimate 2026 SME blueprint: 8 proven strategies to optimize Debt Service Coverage Ratio (DSCR > 1.25), reconcile GST turnover, register Udyam, and unlock loans up to ₹5 Crores.";
 

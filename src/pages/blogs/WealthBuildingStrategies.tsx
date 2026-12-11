@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function WealthBuildingStrategies() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Wealth-Building-Strategies";
+  const canonicalUrl = "https://www.bankscart.com/blog/wealth-building-strategies";
   const articleTitle = "How to Build Wealth in India: 10 Proven Financial Strategies (2026)";
   const articleDesc = "The complete personal finance blueprint: learn how to implement the 50/30/20 rule, step-up equity SIPs, build an emergency reserve, and create generational wealth.";
 

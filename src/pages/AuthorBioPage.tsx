@@ -244,7 +244,7 @@ export const AuthorBioPage: React.FC = () => {
                     </Link>
                   </li>
                   <li>
-                    <Link to="/loans/home" className="text-blue-600 hover:underline font-medium block">
+                    <Link to="/loans/home-loan" className="text-blue-600 hover:underline font-medium block">
                       Home Loan Rates & PMAY Guide &rarr;
                     </Link>
                   </li>

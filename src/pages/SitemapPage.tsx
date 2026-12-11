@@ -17,9 +17,9 @@ const SitemapPage: React.FC = () => {
         {
             title: "Loans",
             links: [
-                { name: "Personal Loan", href: "/loans/personal" },
-                { name: "Home Loan", href: "/loans/home" },
-                { name: "Business Loan", href: "/loans/business" },
+                { name: "Personal Loan", href: "/loans/personal-loan" },
+                { name: "Home Loan", href: "/loans/home-loan" },
+                { name: "Business Loan", href: "/business-loan" },
                 { name: "Car Loan", href: "/loans/car" },
                 { name: "Used Car Loan", href: "/loans/used-car" },
                 { name: "Education Loan", href: "/loans/education" },

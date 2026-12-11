@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function GoldVsPersonalLoan() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Gold-Vs-Personal-Loan";
+  const canonicalUrl = "https://www.bankscart.com/blog/gold-vs-personal-loan";
   const articleTitle = "Gold Loan vs. Personal Loan: Which is Better in 2026?";
   const articleDesc = "Gold loan vs personal loan comparison: compare interest rates (8.75% vs 10.5%+), disbursal speed, 75% LTV rules, bullet repayment flexibility, and CIBIL impact.";
 

@@ -23,7 +23,7 @@ interface InvestmentPlansGuideProps {
 }
 
 export default function InvestmentPlansGuide({ openApplyModal }: InvestmentPlansGuideProps) {
-  const canonicalUrl = "https://www.bankscart.com/blog/Investment-Plans-Guide";
+  const canonicalUrl = "https://www.bankscart.com/blog/investment-plans-guide";
   const articleTitle = "Essential Investment Plans Guide: Mutual Funds, NPS, PPF & Stocks (2026)";
   const articleDesc = "The definitive 2026 guide to investing in India: compare Mutual Fund SIPs, National Pension System (NPS), Public Provident Fund (PPF), and sovereign gold bonds.";
 

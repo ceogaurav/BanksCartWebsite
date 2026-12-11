@@ -1,6 +1,19 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self)" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/:path*",
@@ -11,6 +24,46 @@
         }
       ],
       "destination": "https://www.bankscart.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/loans/home",
+      "destination": "/loans/home-loan",
+      "permanent": true
+    },
+    {
+      "source": "/calculators/personal-loan-emi-calculator",
+      "destination": "/personal-loan-emi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/calculators/home-loan-emi-calculator",
+      "destination": "/home-loan-emi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/calculators/car-loan-emi-calculator",
+      "destination": "/car-loan-emi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/calculators/gold-loan-emi-calculator",
+      "destination": "/gold-loan-emi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/calculators/income-tax-calculator",
+      "destination": "/income-tax-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/calculators/ssy-calculator",
+      "destination": "/ssy-calculator",
       "permanent": true
     },
     {

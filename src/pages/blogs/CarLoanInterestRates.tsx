@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function CarLoanInterestRates() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Car-Loan-Interest-Rates";
+  const canonicalUrl = "https://www.bankscart.com/blog/car-loan-interest-rates";
   const articleTitle = "Understanding Car Loan Interest Rates: Fixed vs. Floating & EMI Guide (2026)";
   const articleDesc = "Complete 2026 guide to auto loan interest rates in India: compare fixed vs floating interest rates, advance vs arrears EMIs, processing fees, and calculate exact monthly outgo.";
 

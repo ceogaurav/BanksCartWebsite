@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function CarLoanRates2026() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Car-Loan-Rates-2026";
+  const canonicalUrl = "https://www.bankscart.com/blog/car-loan-rates-2026";
   const articleTitle = "Best Car Loan Interest Rates in India 2026: Top Bank Comparison";
   const articleDesc = "Complete 2026 benchmark comparison of car loan interest rates starting at 8.65% p.a. across SBI, HDFC, ICICI, Bank of Baroda, Axis Bank, and special EV green discounts.";
 

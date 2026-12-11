@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 export default function LoanVsCardLoan() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Loan-Vs-Card-Loan";
+  const canonicalUrl = "https://www.bankscart.com/blog/loan-vs-card-loan";
   const articleTitle = "Personal Loan vs. Loan on Credit Card: 2026 Comparison, Rates & Which is Better?";
   const articleDesc = "Detailed side-by-side comparison between Personal Loans and Credit Card Loans in India. Compare interest rates (10.5% vs 15%+), tenure, credit limit impact, and disbursal speeds.";
 

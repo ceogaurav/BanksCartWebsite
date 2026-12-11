@@ -49,7 +49,7 @@ const CibilScoreForPersonalLoanPage: React.FC = () => {
 
   const pageTitle = "CIBIL Score for Personal Loan: Minimum Score, Rates & Slabs | BanksCart";
   const pageDescription = "Check the minimum CIBIL score required for personal loans in India. Understand interest rate slabs (750+ score), underwriting rules, approval criteria, and how to qualify with an average score.";
-  const canonicalUrl = "https://bankscart.com/credit-score/cibil-score-for-personal-loan";
+  const canonicalUrl = "https://www.bankscart.com/credit-score/cibil-score-for-personal-loan";
 
   const schemaJsonLd = {
     "@context": "https://schema.org",
@@ -62,9 +62,9 @@ const CibilScoreForPersonalLoanPage: React.FC = () => {
         "description": pageDescription,
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://bankscart.com/#website",
+          "@id": "https://www.bankscart.com/#website",
           "name": "BanksCart",
-          "url": "https://bankscart.com"
+          "url": "https://www.bankscart.com"
         }
       },
       {
@@ -74,13 +74,13 @@ const CibilScoreForPersonalLoanPage: React.FC = () => {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://bankscart.com/"
+            "item": "https://www.bankscart.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Credit Score",
-            "item": "https://bankscart.com/credit-score"
+            "item": "https://www.bankscart.com/credit-score"
           },
           {
             "@type": "ListItem",

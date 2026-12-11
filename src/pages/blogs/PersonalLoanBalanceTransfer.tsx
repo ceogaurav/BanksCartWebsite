@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function PersonalLoanBalanceTransfer() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Personal-Loan-Balance-Transfer";
+  const canonicalUrl = "https://www.bankscart.com/blog/personal-loan-balance-transfer";
   const articleTitle = "Personal Loan Balance Transfer Guide: Save Lakhs in Interest (2026)";
   const articleDesc = "Complete 2026 guide to personal loan balance transfer (BT): how to switch high-interest debt (16%+) to lower rate lenders (10.5%), compute break-even charges, and secure top-up funds.";
 

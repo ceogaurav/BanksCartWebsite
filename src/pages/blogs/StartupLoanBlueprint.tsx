@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function StartupLoanBlueprint() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Startup-Loan-Blueprint";
+  const canonicalUrl = "https://www.bankscart.com/blog/startup-loan-blueprint";
   const articleTitle = "Startup Loan Blueprint: Government Schemes & Capital Options (2026)";
   const articleDesc = "Complete 2026 guide to startup loans in India: explore DPIIT recognition, Startup India Seed Fund (SISFS up to ₹50L), Credit Guarantee Scheme for Startups (CGSS), and Mudra loans.";
 

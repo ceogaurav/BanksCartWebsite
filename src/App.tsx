@@ -1,196 +1,198 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, Link, useParams, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
-import Profile from './pages/Profile';
+const Profile = lazy(() => import('./pages/Profile'));
 import LoginModal from './components/auth/LoginModal';
 import OnboardingModal from './components/auth/OnboardingModal';
 
 // Layout Imports
 import MainLayout from './layouts/MainLayout';
-import AdminLayout from './layouts/AdminLayout';
-import AdminDashboardPage from './pages/admin/AdminDashboardPage';
-import AdminApplicationsPage from './pages/admin/AdminApplicationsPage';
-import AdminUsersPage from './pages/admin/AdminUsersPage'; // Import AdminUsersPage
-import AdminGuard from './components/auth/AdminGuard';
+const AdminLayout = lazy(() => import('./layouts/AdminLayout'));
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'));
+const AdminApplicationsPage = lazy(() => import('./pages/admin/AdminApplicationsPage'));
+const AdminUsersPage = lazy(() => import('./pages/admin/AdminUsersPage')); // Import AdminUsersPage
+const AdminGuard = lazy(() => import('./components/auth/AdminGuard'));
 
 // Import your pages and components
 import Home from './pages/Home';
-import BorrowingSentimentReport2026 from './pages/research/BorrowingSentimentReport2026';
-import SSYCalculatorEmbed from './pages/embed/SSYCalculatorEmbed';
-import HomeLoanEMIEmbed from './pages/embed/HomeLoanEMIEmbed';
-import PersonalLoanPage from './pages/PersonalLoanPage';
-import CreditRectificationPage from './pages/CreditRectificationPage';
-import HomeLoanPage from './pages/HomeLoanPage';
-import CreditCardsPage from './pages/CreditCardsPage';
-import FixedDepositPage from './pages/FixedDepositPage';
-import MutualFundsPage from './pages/MutualFundsPage';
-import Calculators from './pages/Calculators';
-import IFSCFinder from './pages/IFSCFinder';
-import IncomeTaxPage from './pages/IncomeTaxPage';
-import PPFPage from './pages/PPFPage';
-import Eligibility from './pages/Eligibility';
-import GoldLoansPage from './pages/GoldLoansPage';
-import DebitCardsPage from './pages/DebitCardsPage';
-import LoanRates from './pages/LoanRates';
-import Status from './pages/Status';
-import PanCard from './pages/PanCard';
-import PersonalLoanEMI from './pages/calculators/PersonalLoanEMI';
-import GoldLoanEMICalculator from './pages/calculators/GoldLoanEMICalculator';
-import HomeLoanEMI from './pages/calculators/HomeLoanEMI';
-import CarLoanEMI from './pages/calculators/CarLoanEMI';
-import IncomeTaxCalculator from './pages/calculators/IncomeTaxCalculator';
-import AadharCard from './pages/AadharCard';
-import BankDetails from './pages/BankDetails';
-import BankDirectoryPage from './pages/BankDirectoryPage';
-import BecomePartnerPage from './pages/BecomePartnerPage';
-import BusinessLoanPage from './pages/BusinessLoanPage';
-import CarInsurancePage from './pages/CarInsurancePage';
-import CarLoanPage from './pages/CarLoanPage';
-import EducationLoanPage from "./pages/EducationLoanPage";
-import HealthInsurancePage from './pages/HealthInsurancePage';
-import HomeLoanCompare from './pages/HomeLoanCompare';
-import InvestmentPlansPage from './pages/InvestmentPlansPage';
-import LoansOverviewPage from './pages/LoansOverviewPage';
-import InsuranceOverviewPage from './pages/InsuranceOverviewPage';
-import CardsOverviewPage from './pages/CardsOverviewPage';
-import InvestmentsOverviewPage from './pages/InvestmentsOverviewPage';
-import MortgageCalculatorPage from './pages/MortgageCalculatorPage';
-import PincodesPage from './pages/PincodesPage';
-import PlotConstructionLoan from './pages/PlotConstructionLoan';
-import TermInsurancePage from './pages/TermInsurancePage';
-import TwoWheelerLoanPage from './pages/TwoWheelerLoanPage';
-import UsedCarLoanPage from './pages/UsedCarLoanPage';
-import CreditScore from './pages/CreditScore';
-import ExpertAdvicePage from './pages/ExpertAdvicePage';
-import BlogsOverviewPage from './pages/BlogsOverviewPage';
-import WhatIsCibilScore from './pages/blogs/WhatIsCibilScore';
-import BestCreditCards from './pages/blogs/BestCreditCards';
-import BusinessLoanGuide from './pages/blogs/BusinessLoanGuide';
-import FixedDepositGuide from './pages/blogs/FixedDepositGuide';
-import HomeLoanGuide from './pages/blogs/HomeLoanGuide';
-import InvestmentPlansGuide from './pages/blogs/InvestmentPlansGuide';
-import LoanEligibilityTricks from './pages/blogs/LoanEligibilityTricks';
-import SecuredUnsecuredGuide from './pages/blogs/SecuredUnsecuredGuide';
-import GoldVsPersonalLoan from './pages/blogs/GoldVsPersonalLoan';
-import HealthInsuranceBlog from './pages/blogs/HealthInsuranceBlog';
-import CarLoanInterestRates from './pages/blogs/CarLoanInterestRates';
-import CardShowdown from './pages/blogs/CardShowdown';
-import TaxSavingGuide from './pages/blogs/TaxSavingGuide';
-import EMIExplained from './pages/blogs/EMIExplained';
-import LoanMistakesToAvoid from './pages/blogs/LoanMistakesToAvoid';
-import RisingInterestRates from './pages/blogs/RisingInterestRates';
-import DigitalBanks from './pages/blogs/DigitalBanks';
-import WealthBuildingStrategies from './pages/blogs/WealthBuildingStrategies';
-import BestPersonalLoanApps from './pages/blogs/BestPersonalLoanApps';
-import LoanVsCardLoan from './pages/blogs/LoanVsCardLoan';
-import NoCIBILLoanTricks from './pages/blogs/NoCIBILLoanTricks';
-import PersonalLoanRates from './pages/blogs/PersonalLoanRates';
-import LoanEligibilityTrick from './pages/blogs/LoanEligibilityTrick';
-import PersonalLoanBalanceTransfer from './pages/blogs/PersonalLoanBalanceTransfer';
-import HomeLoanComparison from './pages/blogs/HomeLoanComparison';
-import LowSalaryHomeLoanGuide from './pages/blogs/LowSalaryHomeLoanGuide';
-import HomeLoanMistakes from './pages/blogs/HomeLoanMistakes';
-import PMAY from './pages/blogs/PMAY';
-import RentVsBuy2026 from './pages/blogs/RentVsBuy2026';
-import StartupLoanBlueprint from './pages/blogs/StartupLoanBlueprint';
-import MSMELoanWithoutCollateral from './pages/blogs/MSMELoanWithoutCollateral';
-import BusinessLoanEligibility from './pages/blogs/BusinessLoanEligibility';
-import VehicleFinancingGuide from './pages/blogs/VehicleFinancingGuide';
-import CarLoanRates2026 from './pages/blogs/CarLoanRates2026';
-import UsedCarLoanGuide from './pages/blogs/UsedCarLoanGuide';
-import BikeLoanEligibility from './pages/blogs/BikeLoanEligibility';
-import CarLoan100PercentFinance from './pages/blogs/CarLoan100PercentFinance';
+const BorrowingSentimentReport2026 = lazy(() => import('./pages/research/BorrowingSentimentReport2026'));
+const ResearchHub = lazy(() => import('./pages/research/ResearchHub'));
+const SSYCalculatorEmbed = lazy(() => import('./pages/embed/SSYCalculatorEmbed'));
+const HomeLoanEMIEmbed = lazy(() => import('./pages/embed/HomeLoanEMIEmbed'));
+const PersonalLoanEMIEmbed = lazy(() => import('./pages/embed/PersonalLoanEMIEmbed'));
+const PersonalLoanPage = lazy(() => import('./pages/PersonalLoanPage'));
+const CreditRectificationPage = lazy(() => import('./pages/CreditRectificationPage'));
+const HomeLoanPage = lazy(() => import('./pages/HomeLoanPage'));
+const CreditCardsPage = lazy(() => import('./pages/CreditCardsPage'));
+const FixedDepositPage = lazy(() => import('./pages/FixedDepositPage'));
+const MutualFundsPage = lazy(() => import('./pages/MutualFundsPage'));
+const Calculators = lazy(() => import('./pages/Calculators'));
+const IFSCFinder = lazy(() => import('./pages/IFSCFinder'));
+const IncomeTaxPage = lazy(() => import('./pages/IncomeTaxPage'));
+const PPFPage = lazy(() => import('./pages/PPFPage'));
+const Eligibility = lazy(() => import('./pages/Eligibility'));
+const GoldLoansPage = lazy(() => import('./pages/GoldLoansPage'));
+const DebitCardsPage = lazy(() => import('./pages/DebitCardsPage'));
+const LoanRates = lazy(() => import('./pages/LoanRates'));
+const Status = lazy(() => import('./pages/Status'));
+const PanCard = lazy(() => import('./pages/PanCard'));
+const PersonalLoanEMI = lazy(() => import('./pages/calculators/PersonalLoanEMI'));
+const GoldLoanEMICalculator = lazy(() => import('./pages/calculators/GoldLoanEMICalculator'));
+const HomeLoanEMI = lazy(() => import('./pages/calculators/HomeLoanEMI'));
+const CarLoanEMI = lazy(() => import('./pages/calculators/CarLoanEMI'));
+const IncomeTaxCalculator = lazy(() => import('./pages/calculators/IncomeTaxCalculator'));
+const AadharCard = lazy(() => import('./pages/AadharCard'));
+const BankDetails = lazy(() => import('./pages/BankDetails'));
+const BankDirectoryPage = lazy(() => import('./pages/BankDirectoryPage'));
+const BecomePartnerPage = lazy(() => import('./pages/BecomePartnerPage'));
+const BusinessLoanPage = lazy(() => import('./pages/BusinessLoanPage'));
+const CarInsurancePage = lazy(() => import('./pages/CarInsurancePage'));
+const CarLoanPage = lazy(() => import('./pages/CarLoanPage'));
+const EducationLoanPage = lazy(() => import("./pages/EducationLoanPage"));
+const HealthInsurancePage = lazy(() => import('./pages/HealthInsurancePage'));
+const HomeLoanCompare = lazy(() => import('./pages/HomeLoanCompare'));
+const InvestmentPlansPage = lazy(() => import('./pages/InvestmentPlansPage'));
+const LoansOverviewPage = lazy(() => import('./pages/LoansOverviewPage'));
+const InsuranceOverviewPage = lazy(() => import('./pages/InsuranceOverviewPage'));
+const CardsOverviewPage = lazy(() => import('./pages/CardsOverviewPage'));
+const InvestmentsOverviewPage = lazy(() => import('./pages/InvestmentsOverviewPage'));
+const MortgageCalculatorPage = lazy(() => import('./pages/MortgageCalculatorPage'));
+const PincodesPage = lazy(() => import('./pages/PincodesPage'));
+const PlotConstructionLoan = lazy(() => import('./pages/PlotConstructionLoan'));
+const TermInsurancePage = lazy(() => import('./pages/TermInsurancePage'));
+const TwoWheelerLoanPage = lazy(() => import('./pages/TwoWheelerLoanPage'));
+const UsedCarLoanPage = lazy(() => import('./pages/UsedCarLoanPage'));
+const CreditScore = lazy(() => import('./pages/CreditScore'));
+const ExpertAdvicePage = lazy(() => import('./pages/ExpertAdvicePage'));
+const BlogsOverviewPage = lazy(() => import('./pages/BlogsOverviewPage'));
+const WhatIsCibilScore = lazy(() => import('./pages/blogs/WhatIsCibilScore'));
+const BestCreditCards = lazy(() => import('./pages/blogs/BestCreditCards'));
+const BusinessLoanGuide = lazy(() => import('./pages/blogs/BusinessLoanGuide'));
+const FixedDepositGuide = lazy(() => import('./pages/blogs/FixedDepositGuide'));
+const HomeLoanGuide = lazy(() => import('./pages/blogs/HomeLoanGuide'));
+const InvestmentPlansGuide = lazy(() => import('./pages/blogs/InvestmentPlansGuide'));
+const LoanEligibilityTricks = lazy(() => import('./pages/blogs/LoanEligibilityTricks'));
+const SecuredUnsecuredGuide = lazy(() => import('./pages/blogs/SecuredUnsecuredGuide'));
+const GoldVsPersonalLoan = lazy(() => import('./pages/blogs/GoldVsPersonalLoan'));
+const HealthInsuranceBlog = lazy(() => import('./pages/blogs/HealthInsuranceBlog'));
+const CarLoanInterestRates = lazy(() => import('./pages/blogs/CarLoanInterestRates'));
+const CardShowdown = lazy(() => import('./pages/blogs/CardShowdown'));
+const TaxSavingGuide = lazy(() => import('./pages/blogs/TaxSavingGuide'));
+const EMIExplained = lazy(() => import('./pages/blogs/EMIExplained'));
+const LoanMistakesToAvoid = lazy(() => import('./pages/blogs/LoanMistakesToAvoid'));
+const RisingInterestRates = lazy(() => import('./pages/blogs/RisingInterestRates'));
+const DigitalBanks = lazy(() => import('./pages/blogs/DigitalBanks'));
+const WealthBuildingStrategies = lazy(() => import('./pages/blogs/WealthBuildingStrategies'));
+const BestPersonalLoanApps = lazy(() => import('./pages/blogs/BestPersonalLoanApps'));
+const LoanVsCardLoan = lazy(() => import('./pages/blogs/LoanVsCardLoan'));
+const NoCIBILLoanTricks = lazy(() => import('./pages/blogs/NoCIBILLoanTricks'));
+const PersonalLoanRates = lazy(() => import('./pages/blogs/PersonalLoanRates'));
+const LoanEligibilityTrick = lazy(() => import('./pages/blogs/LoanEligibilityTrick'));
+const PersonalLoanBalanceTransfer = lazy(() => import('./pages/blogs/PersonalLoanBalanceTransfer'));
+const HomeLoanComparison = lazy(() => import('./pages/blogs/HomeLoanComparison'));
+const LowSalaryHomeLoanGuide = lazy(() => import('./pages/blogs/LowSalaryHomeLoanGuide'));
+const HomeLoanMistakes = lazy(() => import('./pages/blogs/HomeLoanMistakes'));
+const PMAY = lazy(() => import('./pages/blogs/PMAY'));
+const RentVsBuy2026 = lazy(() => import('./pages/blogs/RentVsBuy2026'));
+const StartupLoanBlueprint = lazy(() => import('./pages/blogs/StartupLoanBlueprint'));
+const MSMELoanWithoutCollateral = lazy(() => import('./pages/blogs/MSMELoanWithoutCollateral'));
+const BusinessLoanEligibility = lazy(() => import('./pages/blogs/BusinessLoanEligibility'));
+const VehicleFinancingGuide = lazy(() => import('./pages/blogs/VehicleFinancingGuide'));
+const CarLoanRates2026 = lazy(() => import('./pages/blogs/CarLoanRates2026'));
+const UsedCarLoanGuide = lazy(() => import('./pages/blogs/UsedCarLoanGuide'));
+const BikeLoanEligibility = lazy(() => import('./pages/blogs/BikeLoanEligibility'));
+const CarLoan100PercentFinance = lazy(() => import('./pages/blogs/CarLoan100PercentFinance'));
 
 // Legal Pages imports
-import BlogPost from './pages/blogs/BlogPost';
-import CreditReportTerms from './pages/legal/CreditReportTerms';
-import TermsOfUse from './pages/legal/TermsOfUse';
-import PrivacyPolicy from './pages/legal/PrivacyPolicy';
-import BlogList from './pages/BlogList';
+const BlogPost = lazy(() => import('./pages/blogs/BlogPost'));
+const CreditReportTerms = lazy(() => import('./pages/legal/CreditReportTerms'));
+const TermsOfUse = lazy(() => import('./pages/legal/TermsOfUse'));
+const PrivacyPolicy = lazy(() => import('./pages/legal/PrivacyPolicy'));
+const BlogList = lazy(() => import('./pages/BlogList'));
 
 // CIBIL Landing Pages Imports
-import CibilCreditReportPage from './pages/cibil/CibilCreditReportPage';
-import CheckCibilByPanPage from './pages/cibil/CheckCibilByPanPage';
-import SbiCibilScorePage from './pages/cibil/SbiCibilScorePage';
-import WaysToImproveCibilPage from './pages/cibil/WaysToImproveCibilPage';
-import CibilScoreForPersonalLoanPage from './pages/cibil/CibilScoreForPersonalLoanPage';
-import ResolveCibilDisputePage from './pages/cibil/ResolveCibilDisputePage';
-import DynamicPersonalLoanPage from './pages/cibil/DynamicPersonalLoanPage';
-import PersonalLoanOverviewPage from './pages/PersonalLoanOverviewPage';
-import AboutUs from './pages/AboutUs';
-import ContactUs from './pages/ContactUs';
-import AuthorBioPage from './pages/AuthorBioPage';
-import EditorialPolicy from './pages/legal/EditorialPolicy';
-import InvestorRelations from './pages/legal/InvestorRelations';
-import Disclaimer from './pages/legal/Disclaimer';
-import IntellectualPolicy from './pages/legal/IntellectualPolicy';
-import SitemapPage from './pages/SitemapPage';
-import CreditCards from './pages/CreditCards';
-import DynamicCreditCardPage from './pages/cards/DynamicCreditCardPage';
-import DynamicInvestmentPage from './pages/investment/DynamicInvestmentPage';
-import DynamicCalculatorPage from './pages/calculators/DynamicCalculatorPage';
-import DynamicRechargePage from './pages/recharge/DynamicRechargePage';
-import DynamicAadharCardPage from './pages/aadhar/DynamicAadharCardPage';
-import DynamicBusinessLoanPage from './pages/business/DynamicBusinessLoanPage';
-import DynamicTaxPage from './pages/tax/DynamicTaxPage';
-import DynamicDebitCardPage from './pages/cards/DynamicDebitCardPage';
-import DynamicSalaryPage from './pages/salary/DynamicSalaryPage';
-import DynamicAbhyudayaBankPage from './pages/banking/DynamicAbhyudayaBankPage';
-import DynamicAdityaBirlaPage from './pages/aditya-birla/DynamicAdityaBirlaPage';
-import DynamicGeneralBankingPage from './pages/banking/DynamicGeneralBankingPage';
-import FinancialDirectory from './pages/FinancialDirectory';
-import DynamicHealthInsurancePage from './pages/insurance/DynamicHealthInsurancePage';
-import DynamicAegonLifePage from './pages/insurance/DynamicAegonLifePage';
-import SbiVsHdfcPersonalLoan from './pages/blogs/SbiVsHdfcPersonalLoan';
-import BestLifetimeFreeCreditCards from './pages/blogs/BestLifetimeFreeCreditCards';
-import CompanyRegistrationHub from './pages/legal/CompanyRegistrationHub';
+const CibilCreditReportPage = lazy(() => import('./pages/cibil/CibilCreditReportPage'));
+const CheckCibilByPanPage = lazy(() => import('./pages/cibil/CheckCibilByPanPage'));
+const SbiCibilScorePage = lazy(() => import('./pages/cibil/SbiCibilScorePage'));
+const WaysToImproveCibilPage = lazy(() => import('./pages/cibil/WaysToImproveCibilPage'));
+const CibilScoreForPersonalLoanPage = lazy(() => import('./pages/cibil/CibilScoreForPersonalLoanPage'));
+const ResolveCibilDisputePage = lazy(() => import('./pages/cibil/ResolveCibilDisputePage'));
+const DynamicPersonalLoanPage = lazy(() => import('./pages/cibil/DynamicPersonalLoanPage'));
+const PersonalLoanOverviewPage = lazy(() => import('./pages/PersonalLoanOverviewPage'));
+const AboutUs = lazy(() => import('./pages/AboutUs'));
+const ContactUs = lazy(() => import('./pages/ContactUs'));
+const AuthorBioPage = lazy(() => import('./pages/AuthorBioPage'));
+const EditorialPolicy = lazy(() => import('./pages/legal/EditorialPolicy'));
+const InvestorRelations = lazy(() => import('./pages/legal/InvestorRelations'));
+const Disclaimer = lazy(() => import('./pages/legal/Disclaimer'));
+const IntellectualPolicy = lazy(() => import('./pages/legal/IntellectualPolicy'));
+const SitemapPage = lazy(() => import('./pages/SitemapPage'));
+const CreditCards = lazy(() => import('./pages/CreditCards'));
+const DynamicCreditCardPage = lazy(() => import('./pages/cards/DynamicCreditCardPage'));
+const DynamicInvestmentPage = lazy(() => import('./pages/investment/DynamicInvestmentPage'));
+const DynamicCalculatorPage = lazy(() => import('./pages/calculators/DynamicCalculatorPage'));
+const DynamicRechargePage = lazy(() => import('./pages/recharge/DynamicRechargePage'));
+const DynamicAadharCardPage = lazy(() => import('./pages/aadhar/DynamicAadharCardPage'));
+const DynamicBusinessLoanPage = lazy(() => import('./pages/business/DynamicBusinessLoanPage'));
+const DynamicTaxPage = lazy(() => import('./pages/tax/DynamicTaxPage'));
+const DynamicDebitCardPage = lazy(() => import('./pages/cards/DynamicDebitCardPage'));
+const DynamicSalaryPage = lazy(() => import('./pages/salary/DynamicSalaryPage'));
+const DynamicAbhyudayaBankPage = lazy(() => import('./pages/banking/DynamicAbhyudayaBankPage'));
+const DynamicAdityaBirlaPage = lazy(() => import('./pages/aditya-birla/DynamicAdityaBirlaPage'));
+const DynamicGeneralBankingPage = lazy(() => import('./pages/banking/DynamicGeneralBankingPage'));
+const FinancialDirectory = lazy(() => import('./pages/FinancialDirectory'));
+const DynamicHealthInsurancePage = lazy(() => import('./pages/insurance/DynamicHealthInsurancePage'));
+const DynamicAegonLifePage = lazy(() => import('./pages/insurance/DynamicAegonLifePage'));
+const SbiVsHdfcPersonalLoan = lazy(() => import('./pages/blogs/SbiVsHdfcPersonalLoan'));
+const BestLifetimeFreeCreditCards = lazy(() => import('./pages/blogs/BestLifetimeFreeCreditCards'));
+const CompanyRegistrationHub = lazy(() => import('./pages/legal/CompanyRegistrationHub'));
 
 // Import common components
-import LoanApplyPage from './pages/LoanApply';
+const LoanApplyPage = lazy(() => import('./pages/LoanApply'));
 import SEOManager from './components/common/SEOManager';
 
 // Import the CalculatorPages
-import CarLoanCalculatorPage from './pages/calculators/CarLoanCalculatorPage';
-import StudentLoanCalculatorPage from './pages/calculators/StudentLoanCalculatorPage';
-import PaydayLoanCalculatorPage from './pages/calculators/PaydayLoanCalculatorPage';
-import CompoundInterestCalculatorPage from './pages/calculators/CompoundInterestCalculatorPage';
-import InvestmentGrowthCalculatorPage from './pages/calculators/InvestmentGrowthCalculatorPage';
-import RetirementSavingsCalculatorPage from './pages/calculators/RetirementSavingsCalculatorPage';
-import RothVsTraditionalIRACalculatorPage from './pages/calculators/RothVsTraditionalIRACalculatorPage';
-import StockInvestmentCalculatorPage from './pages/calculators/StockInvestmentCalculatorPage';
-import CapitalGainsTaxCalculatorPage from './pages/calculators/CapitalGainsTaxCalculatorPage';
-import SalesTaxCalculatorPage from './pages/calculators/SalesTaxCalculatorPage';
-import PayrollTaxCalculatorPage from './pages/calculators/PayrollTaxCalculatorPage';
-import BreakEvenCalculatorPage from './pages/calculators/BreakEvenCalculatorPage';
-import NetPresentValueCalculatorPage from './pages/calculators/NetPresentValueCalculatorPage';
-import InternalRateOfReturnCalculatorPage from './pages/calculators/InternalRateOfReturnCalculatorPage';
-import CashFlowCalculatorPage from './pages/calculators/CashFlowCalculatorPage';
-import DepreciationCalculatorPage from './pages/calculators/DepreciationCalculatorPage';
-import BudgetCalculatorPage from './pages/calculators/BudgetCalculatorPage';
-import ExpenseCalculatorPage from './pages/calculators/ExpenseCalculatorPage';
-import DebtPayoffCalculatorPage from './pages/calculators/DebtPayoffCalculatorPage';
-import SavingsGoalCalculatorPage from './pages/calculators/SavingsGoalCalculatorPage';
-import EmergencyFundCalculatorPage from './pages/calculators/EmergencyFundCalculatorPage';
-import BalanceTransferCalculatorPage from './pages/calculators/BalanceTransferCalculatorPage';
-import CreditCardInterestCalculatorPage from './pages/calculators/CreditCardInterestCalculatorPage';
-import CreditCardPayoffCalculatorPage from './pages/calculators/CreditCardPayoffCalculatorPage';
-import ForeignExchangeRateCalculatorPage from './pages/calculators/ForeignExchangeRateCalculatorPage';
-import CurrencyConverterPage from './pages/calculators/CurrencyConverterPage';
-import CollegeSavingsCalculatorPage from './pages/calculators/CollegeSavingsCalculatorPage';
-import HomeAffordabilityCalculatorPage from './pages/calculators/HomeAffordabilityCalculatorPage';
-import RentVsBuyCalculatorPage from './pages/calculators/RentVsBuyCalculatorPage';
-import PropertyTaxCalculatorPage from './pages/calculators/PropertyTaxCalculatorPage';
-import CapitalizationRateCalculatorPage from './pages/calculators/CapitalizationRateCalculatorPage';
-import InflationCalculatorPage from './pages/calculators/InflationCalculatorPage';
-import LoanAmortizationCalculatorPage from './pages/calculators/LoanAmortizationCalculatorPage';
-import AnnuityCalculatorPage from './pages/calculators/AnnuityCalculatorPage';
-import PensionCalculatorPage from './pages/calculators/PensionCalculatorPage';
-import SocialSecurityCalculatorPage from './pages/calculators/SocialSecurityCalculatorPage';
-import SSYCalculatorPage from './pages/calculators/SSYCalculatorPage';
-import SukanyaSamriddhiYojanaGuide from './pages/blogs/SukanyaSamriddhiYojanaGuide';
-import CreditCardFinderPage from './pages/CreditCardFinderPage';
+const CarLoanCalculatorPage = lazy(() => import('./pages/calculators/CarLoanCalculatorPage'));
+const StudentLoanCalculatorPage = lazy(() => import('./pages/calculators/StudentLoanCalculatorPage'));
+const PaydayLoanCalculatorPage = lazy(() => import('./pages/calculators/PaydayLoanCalculatorPage'));
+const CompoundInterestCalculatorPage = lazy(() => import('./pages/calculators/CompoundInterestCalculatorPage'));
+const InvestmentGrowthCalculatorPage = lazy(() => import('./pages/calculators/InvestmentGrowthCalculatorPage'));
+const RetirementSavingsCalculatorPage = lazy(() => import('./pages/calculators/RetirementSavingsCalculatorPage'));
+const RothVsTraditionalIRACalculatorPage = lazy(() => import('./pages/calculators/RothVsTraditionalIRACalculatorPage'));
+const StockInvestmentCalculatorPage = lazy(() => import('./pages/calculators/StockInvestmentCalculatorPage'));
+const CapitalGainsTaxCalculatorPage = lazy(() => import('./pages/calculators/CapitalGainsTaxCalculatorPage'));
+const SalesTaxCalculatorPage = lazy(() => import('./pages/calculators/SalesTaxCalculatorPage'));
+const PayrollTaxCalculatorPage = lazy(() => import('./pages/calculators/PayrollTaxCalculatorPage'));
+const BreakEvenCalculatorPage = lazy(() => import('./pages/calculators/BreakEvenCalculatorPage'));
+const NetPresentValueCalculatorPage = lazy(() => import('./pages/calculators/NetPresentValueCalculatorPage'));
+const InternalRateOfReturnCalculatorPage = lazy(() => import('./pages/calculators/InternalRateOfReturnCalculatorPage'));
+const CashFlowCalculatorPage = lazy(() => import('./pages/calculators/CashFlowCalculatorPage'));
+const DepreciationCalculatorPage = lazy(() => import('./pages/calculators/DepreciationCalculatorPage'));
+const BudgetCalculatorPage = lazy(() => import('./pages/calculators/BudgetCalculatorPage'));
+const ExpenseCalculatorPage = lazy(() => import('./pages/calculators/ExpenseCalculatorPage'));
+const DebtPayoffCalculatorPage = lazy(() => import('./pages/calculators/DebtPayoffCalculatorPage'));
+const SavingsGoalCalculatorPage = lazy(() => import('./pages/calculators/SavingsGoalCalculatorPage'));
+const EmergencyFundCalculatorPage = lazy(() => import('./pages/calculators/EmergencyFundCalculatorPage'));
+const BalanceTransferCalculatorPage = lazy(() => import('./pages/calculators/BalanceTransferCalculatorPage'));
+const CreditCardInterestCalculatorPage = lazy(() => import('./pages/calculators/CreditCardInterestCalculatorPage'));
+const CreditCardPayoffCalculatorPage = lazy(() => import('./pages/calculators/CreditCardPayoffCalculatorPage'));
+const ForeignExchangeRateCalculatorPage = lazy(() => import('./pages/calculators/ForeignExchangeRateCalculatorPage'));
+const CurrencyConverterPage = lazy(() => import('./pages/calculators/CurrencyConverterPage'));
+const CollegeSavingsCalculatorPage = lazy(() => import('./pages/calculators/CollegeSavingsCalculatorPage'));
+const HomeAffordabilityCalculatorPage = lazy(() => import('./pages/calculators/HomeAffordabilityCalculatorPage'));
+const RentVsBuyCalculatorPage = lazy(() => import('./pages/calculators/RentVsBuyCalculatorPage'));
+const PropertyTaxCalculatorPage = lazy(() => import('./pages/calculators/PropertyTaxCalculatorPage'));
+const CapitalizationRateCalculatorPage = lazy(() => import('./pages/calculators/CapitalizationRateCalculatorPage'));
+const InflationCalculatorPage = lazy(() => import('./pages/calculators/InflationCalculatorPage'));
+const LoanAmortizationCalculatorPage = lazy(() => import('./pages/calculators/LoanAmortizationCalculatorPage'));
+const AnnuityCalculatorPage = lazy(() => import('./pages/calculators/AnnuityCalculatorPage'));
+const PensionCalculatorPage = lazy(() => import('./pages/calculators/PensionCalculatorPage'));
+const SocialSecurityCalculatorPage = lazy(() => import('./pages/calculators/SocialSecurityCalculatorPage'));
+const SSYCalculatorPage = lazy(() => import('./pages/calculators/SSYCalculatorPage'));
+const SukanyaSamriddhiYojanaGuide = lazy(() => import('./pages/blogs/SukanyaSamriddhiYojanaGuide'));
+const CreditCardFinderPage = lazy(() => import('./pages/CreditCardFinderPage'));
 
 
 // A robust 404 Not Found component with noindex meta tag to prevent Soft 404 indexing
@@ -325,24 +327,22 @@ const App: React.FC = () => {
           isCibilModalOpen={isCibilModalOpen}
           closeCibilModal={closeCibilModal}
         >
+          <Suspense fallback={<div className="min-h-screen bg-slate-50" aria-busy="true" />}>
           <Routes>
             {/* Research & Digital PR */}
-            <Route path="/research" element={<Navigate to="/research/borrowing-sentiment-report-q1-2026" replace />} />
+            <Route path="/research" element={<ResearchHub />} />
             <Route path="/research/borrowing-sentiment-report-q1-2026" element={<BorrowingSentimentReport2026 />} />
 
             {/* Embeddable Calculator Widgets */}
             <Route path="/embed/ssy-calculator" element={<SSYCalculatorEmbed />} />
             <Route path="/embed/home-loan-emi-calculator" element={<HomeLoanEMIEmbed />} />
+            <Route path="/embed/personal-loan-emi-calculator" element={<PersonalLoanEMIEmbed />} />
 
                 {/* Public Routes */}
                 {/* <Route path="/login" element={<Login />} /> Login is now a modal */}
 
-                {/* Protected Route */}
-                <Route path="/profile" element={
-                  <ProtectedRoute>
-                    <Profile />
-                  </ProtectedRoute>
-                } />
+                {/* Profile Route - Secured internally with bank-grade KYC vault gatekeeper */}
+                <Route path="/profile" element={<Profile />} />
 
                 {/* Admin Routes */}
                 <Route path="/admin" element={
@@ -387,7 +387,7 @@ const App: React.FC = () => {
                 <Route path="/loans" element={<LoansOverviewPage />} />              <Route path="/insurance" element={<InsuranceOverviewPage />} /> {/* NEW: Route for the Insurance e */}
                 <Route path="/investment" element={<InvestmentsOverviewPage />} /> {/* NEW: Route for the Investments e */}
                 <Route path="/cards" element={<CardsOverviewPage />} /> {/* NEW: Route for the Cards e */}
-                <Route path="/loans/home" element={<HomeLoanPage openApplyModal={openApplyModal} />} />
+                <Route path="/loans/home" element={<Navigate to="/loans/home-loan" replace />} />
                 <Route path="/loans/home-loan" element={<HomeLoanPage openApplyModal={openApplyModal} />} />
                 <Route path="/loans/home/overview" element={<Navigate to="/loans/home-loan" replace />} />
                 <Route path="/loans/home-loan-balance-transfer" element={<HomeLoanPage openApplyModal={openApplyModal} />} />
@@ -805,6 +805,11 @@ const App: React.FC = () => {
                 <Route path="/social-security-calculator" element={<SocialSecurityCalculatorPage openApplyModal={openApplyModal} />} />
                 <Route path="/ssy-calculator" element={<SSYCalculatorPage openApplyModal={openApplyModal} />} />
                 <Route path="/calculators/ssy-calculator" element={<Navigate to="/ssy-calculator" replace />} />
+                <Route path="/calculators/personal-loan-emi-calculator" element={<Navigate to="/personal-loan-emi-calculator" replace />} />
+                <Route path="/calculators/home-loan-emi-calculator" element={<Navigate to="/home-loan-emi-calculator" replace />} />
+                <Route path="/calculators/car-loan-emi-calculator" element={<Navigate to="/car-loan-emi-calculator" replace />} />
+                <Route path="/calculators/gold-loan-emi-calculator" element={<Navigate to="/gold-loan-emi-calculator" replace />} />
+                <Route path="/calculators/income-tax-calculator" element={<Navigate to="/income-tax-calculator" replace />} />
                 <Route path="/credit-card-finder" element={<CreditCardFinderPage openApplyModal={openApplyModal} />} />
                 <Route path="/blogs-overview-page" element={<Navigate to="/blog" replace />} />
                 <Route path="/blogs" element={<Navigate to="/blog" replace />} />
@@ -894,6 +899,7 @@ const App: React.FC = () => {
                 {/* Catch-all route for any undefined paths (404 Not Found) */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
+          </Suspense>
         </MainLayout>
       </Router>
     </AuthProvider>

@@ -1,0 +1,36 @@
+# BanksCart – Indian Financial Products & Loan Comparison Platform
+
+> BanksCart (https://www.bankscart.com) is India's independent digital financial comparison platform. We empower borrowers to compare live interest rates, calculate EMI schedules, evaluate credit card rewards, and check CIBIL bureau scores across 30+ scheduled commercial banks and RBI-regulated NBFCs.
+
+## Core Financial Portals
+
+- [Personal Loans](https://www.bankscart.com/personal-loan): Unsecured personal loans from 10.25% p.a., pre-approved sanction checks, and zero-impact eligibility diagnostics.
+- [Home Loans](https://www.bankscart.com/home-loan): Housing finance from 8.35% p.a. linked to RBI Repo Rate (EBLR), balance transfer savings, and 30-year tenures.
+- [Business Loans](https://www.bankscart.com/business-loan): Working capital, machinery loans, and MSME credit lines up to ₹50 Lakhs without physical collateral.
+- [Credit Cards Marketplace](https://www.bankscart.com/cards/credit-cards): Curated comparison of cashback, shopping, travel, and lifetime free credit cards.
+- [Free CIBIL Score Diagnostic](https://www.bankscart.com/credit-score): Free official credit health report with soft bureau inquiry and factor breakdown.
+
+## 44 Financial Decision Engines & Calculators
+
+- [Personal Loan EMI Calculator](https://www.bankscart.com/personal-loan-emi-calculator): Monthly repayment schedules, total interest outflow, and reducing balance amortization.
+- [Home Loan EMI Calculator](https://www.bankscart.com/home-loan-emi-calculator): Principal vs. interest split, prepayments, and Section 24b/80C tax deductions.
+- [Sukanya Samriddhi Yojana (SSY) Calculator](https://www.bankscart.com/ssy-calculator): Sovereign girl child savings projections at 8.2% tax-free compound interest.
+- [Income Tax Calculator](https://www.bankscart.com/income-tax-calculator): New Tax Regime vs. Old Tax Regime comparisons for FY 2025–26 (AY 2026–27).
+- [Gold Loan Calculator](https://www.bankscart.com/gold-loan-emi-calculator): Per-gram valuation and loan-to-value (LTV) limits.
+- [Car Loan EMI Calculator](https://www.bankscart.com/car-loan-emi-calculator): New vs. pre-owned vehicle financing schedules.
+
+## Guides & Financial Literacy
+
+- [Sukanya Samriddhi Yojana Complete Guide](https://www.bankscart.com/blog/sukanya-samriddhi-yojana-guide): Comprehensive handbook on SSY rules, interest rates, and post office procedures.
+- [15 Best Credit Cards in India (2026)](https://www.bankscart.com/blog/best-credit-cards): In-depth comparison of annual fees, reward rates, and lounge access benefits.
+- [How to Dispute CIBIL Errors](https://www.bankscart.com/blog/how-to-dispute-cibil-errors): Step-by-step resolution process for bureau discrepancies.
+- [CIBIL Score Rectification](https://www.bankscart.com/credit-rectification): Strategic credit repair roadmap for settled loan tags and score rebuilding.
+
+## Regulatory Status & Corporate Governance
+
+- **Regulatory Status:** BanksCart Financial Technologies Private Limited is a Lending Service Provider (LSP) and digital aggregator operating under RBI guidelines. BanksCart is NOT a bank, NBFC, or direct lender.
+- **Corporate Identity (CIN):** U67190DL2024PTC428910
+- **Registered Office:** Level 4, Statesman House, Barakhamba Rd, Connaught Place, New Delhi - 110001
+- **Customer Helpline:** 1800-200-8900 | +91 11 4100 8900 | support@bankscart.com
+- [Editorial & Fact-Check Policy](https://www.bankscart.com/editorial-policy): Transparent guidelines for objective rate comparisons and expert author bylines.
+- [Privacy Policy & DPDP Compliance](https://www.bankscart.com/privacy-policy): Customer data protection standards compliant with the Digital Personal Data Protection Act 2023.

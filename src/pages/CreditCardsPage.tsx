@@ -267,10 +267,10 @@ export const CreditCardsPage: React.FC<CreditCardsPageProps> = ({ openApplyModal
     return (
         <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] font-ibm">
             <Helmet>
-                <title>Best Credit Cards in India 2026 – Compare 50+ Top Cards | BanksCart</title>
+                <title>Best Credit Cards in India 2026 – Compare 50+ Lifetime Free &amp; Cashback Cards | BanksCart</title>
                 <meta
                     name="description"
-                    content="Compare 50+ best credit cards in India from HDFC, SBI, ICICI, Axis, Amex. Check lifetime-free, cashback, airport lounge access & fuel cards with 100% free eligibility check."
+                    content="Compare 50+ best credit cards in India for 2026 from HDFC, SBI, ICICI, Axis & Amex. Find zero-annual-fee, 5% cashback, airport lounge & travel cards with instant eligibility check."
                 />
                 <link rel="canonical" href="https://www.bankscart.com/cards/credit-cards" />
                 <script type="application/ld+json">{JSON.stringify(jsonLdData)}</script>

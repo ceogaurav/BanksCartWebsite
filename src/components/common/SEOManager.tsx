@@ -21,6 +21,12 @@ export default function SEOManager() {
   if (canonicalPath.startsWith('/blogs/')) {
     canonicalPath = canonicalPath.replace('/blogs/', '/blog/');
   }
+  if (canonicalPath === '/loans/home') {
+    canonicalPath = '/loans/home-loan';
+  }
+  if (canonicalPath === '/loans/personal') {
+    canonicalPath = '/loans/personal-loan';
+  }
 
   // Exact canonical URL format: root gets trailing slash, all subpages non-trailing slash
   const currentUrl = pathname === '/' ? 'https://www.bankscart.com/' : `https://www.bankscart.com${canonicalPath}`;
@@ -29,107 +35,129 @@ export default function SEOManager() {
   const jsonLdGraph = React.useMemo(() => {
     const schemas: any[] = [];
 
-    // 1. Site-Wide Organization & Brand Schema (Injected across all pages)
+    // 1. Site-Wide Organization & Brand Schema (Official Verified Coordinates)
     const siteWideOrganizationSchema = {
       "@context": "https://schema.org",
       "@type": "FinancialService",
+      "@id": "https://www.bankscart.com/#organization",
       "name": "BanksCart",
-      "legalName": "BanksCart Financial Services",
+      "legalName": "BanksCart Financial Technologies Private Limited",
       "url": "https://www.bankscart.com/",
       "logo": "https://www.bankscart.com/assets/images/bankscart-logo.png",
-      "description": "BanksCart is an online financial comparison platform in India helping consumers compare and apply for personal loans, home loans, business loans, credit cards, and credit score improvement services.",
+      "description": "BanksCart is an independent digital loan comparison and financial marketplace in India helping consumers compare and apply for personal loans, home loans, business loans, credit cards, and credit score improvement services.",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Connaught Place",
+        "streetAddress": "Level 4, Statesman House, Barakhamba Rd, Connaught Place",
         "addressLocality": "New Delhi",
         "addressRegion": "Delhi",
         "postalCode": "110001",
         "addressCountry": "IN"
       },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+91-11-XXXXXXXX",
-        "contactType": "Customer Support",
-        "areaServed": "IN",
-        "availableLanguage": ["English", "Hindi"]
-      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-11-41008900",
+          "contactType": "Customer Support",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "1800-200-8900",
+          "contactType": "Toll Free Helpline",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        }
+      ],
       "sameAs": [
         "https://www.facebook.com/bankscart",
         "https://twitter.com/bankscart",
         "https://www.linkedin.com/company/bankscart"
       ]
     };
-    schemas.push(siteWideOrganizationSchema);
 
-    // Homepage: Add WebSite SearchAction Schema & Corporate Organization Schema
-    if (pathname === '/') {
+    // On Homepage, index.html already has static Organization & WebSite schemas.
+    // If not homepage, inject the organization schema reference so child nodes can resolve parent organization.
+    if (pathname !== '/') {
+      schemas.push(siteWideOrganizationSchema);
+    }
+
+    // 2. Subpage BreadcrumbList Schema (if not homepage)
+    if (pathname !== '/') {
+      const segments = canonicalPath.split('/').filter(Boolean);
+      if (segments.length > 0) {
+        const itemListElement = [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.bankscart.com/"
+          }
+        ];
+
+        let runningPath = '';
+        segments.forEach((seg, idx) => {
+          runningPath += `/${seg}`;
+          itemListElement.push({
+            "@type": "ListItem",
+            "position": idx + 2,
+            "name": formatSlug(seg),
+            "item": `https://www.bankscart.com${runningPath}`
+          });
+        });
+
+        schemas.push({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": itemListElement
+        });
+      }
+    }
+
+    // 3. Financial Calculators (WebApplication Schema)
+    if (pathname.includes('calculator') || canonicalPath.endsWith('-calculator')) {
       schemas.push({
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://www.bankscart.com/#organization",
-        "name": "BanksCart Financial Technologies Private Limited",
-        "alternateName": "BanksCart",
-        "url": "https://www.bankscart.com/",
-        "logo": "https://www.bankscart.com/favicon-32x32.png",
-        "foundingDate": "2024",
-        "sameAs": [
-          "https://www.facebook.com/bankscart",
-          "https://twitter.com/bankscart",
-          "https://www.linkedin.com/company/bankscart"
-        ]
-      });
-
-      schemas.push({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://www.bankscart.com/#website",
-        "name": "BanksCart",
-        "url": "https://www.bankscart.com/",
+        "@type": "WebApplication",
+        "name": meta.title,
         "description": meta.description,
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.bankscart.com/financial-directory?q={search_term_string}"
-          },
-          "query-input": "required name=search_term_string"
+        "url": currentUrl,
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "BanksCart",
+          "url": "https://www.bankscart.com"
         }
       });
-
       return schemas;
     }
 
-    // 2. Subpage BreadcrumbList Schema
-    const segments = canonicalPath.split('/').filter(Boolean);
-    if (segments.length > 0) {
-      const itemListElement = [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.bankscart.com/"
-        }
-      ];
-
-      let runningPath = '';
-      segments.forEach((seg, idx) => {
-        runningPath += `/${seg}`;
-        itemListElement.push({
-          "@type": "ListItem",
-          "position": idx + 2,
-          "name": formatSlug(seg),
-          "item": `https://www.bankscart.com${runningPath}`
-        });
-      });
-
+    // 4. Citizen Documents / Guides (TechArticle Schema)
+    if (pathname.startsWith('/aadhar-card') || pathname.startsWith('/pan-card') || pathname.startsWith('/passport')) {
       schemas.push({
         "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": itemListElement
+        "@type": "TechArticle",
+        "headline": meta.title,
+        "description": meta.description,
+        "url": currentUrl,
+        "inLanguage": "en-IN",
+        "publisher": {
+          "@type": "Organization",
+          "name": "BanksCart",
+          "url": "https://www.bankscart.com"
+        }
       });
+      return schemas;
     }
 
-    // 3. Blog & Editorial Schemas (Validated BlogPosting Schema)
+    // 5. Blog & Editorial Schemas (Validated BlogPosting Schema)
     if (pathname.startsWith('/blogs/') || pathname.startsWith('/blog/')) {
       const isSSY = canonicalPath.toLowerCase().includes('sukanya');
       const headline = isSSY
@@ -170,22 +198,19 @@ export default function SEOManager() {
           }
         },
         "datePublished": "2026-01-15T09:00:00+05:30",
-        "dateModified": "2026-10-30T10:00:00+05:30"
+        "dateModified": "2026-11-06T10:00:00+05:30"
       });
 
       return schemas;
     }
 
-    // 4. Financial Products, Loan Hubs & Calculators
+    // 6. Financial Products & Loan Hubs (Non-Lender Broker / Aggregator Role)
     if (
       pathname.startsWith('/loans') ||
       pathname.startsWith('/cards') ||
       pathname.startsWith('/investment') ||
       pathname.startsWith('/insurance') ||
-      pathname.includes('calculator') ||
-      pathname.startsWith('/credit-score') ||
-      pathname.startsWith('/aadhar-card') ||
-      pathname.startsWith('/pan-card')
+      pathname.startsWith('/credit-score')
     ) {
       schemas.push({
         "@context": "https://schema.org",
@@ -193,16 +218,20 @@ export default function SEOManager() {
         "name": meta.title,
         "description": meta.description,
         "url": currentUrl,
-        "provider": {
-          "@type": "Organization",
-          "name": "BanksCart",
-          "url": "https://www.bankscart.com"
+        "brand": {
+          "@type": "Brand",
+          "name": "BanksCart"
+        },
+        "broker": {
+          "@type": "FinancialService",
+          "name": "BanksCart Financial Technologies Private Limited",
+          "url": "https://www.bankscart.com/"
         }
       });
       return schemas;
     }
 
-    // 5. About Page
+    // 7. About Page
     if (canonicalPath === '/about' || canonicalPath === '/about-us') {
       schemas.push({
         "@context": "https://schema.org",
@@ -214,7 +243,7 @@ export default function SEOManager() {
       return schemas;
     }
 
-    // 6. Contact Page
+    // 8. Contact Page
     if (canonicalPath === '/contact') {
       schemas.push({
         "@context": "https://schema.org",
@@ -226,7 +255,7 @@ export default function SEOManager() {
       return schemas;
     }
 
-    // 7. Editorial Policy Page
+    // 9. Editorial Policy Page
     if (canonicalPath === '/editorial-policy') {
       schemas.push({
         "@context": "https://schema.org",
@@ -244,7 +273,7 @@ export default function SEOManager() {
       return schemas;
     }
 
-    // 8. Author Bio ProfilePage
+    // 10. Author Bio ProfilePage
     if (canonicalPath.startsWith('/author/')) {
       const slug = canonicalPath.replace('/author/', '');
       const name = formatSlug(slug);
@@ -272,24 +301,24 @@ export default function SEOManager() {
     <Helmet>
       {/* Standard SEO */}
       <title>{meta.title}</title>
-      <meta name="description" content={meta.description} />
-      {meta.keywords && <meta name="keywords" content={meta.keywords} />}
+      <meta data-rh="true" name="description" content={meta.description} />
+      {meta.keywords && <meta data-rh="true" name="keywords" content={meta.keywords} />}
 
       {/* OpenGraph (Facebook/LinkedIn) */}
-      <meta property="og:title" content={meta.title} />
-      <meta property="og:description" content={meta.description} />
-      <meta property="og:url" content={currentUrl} />
-      <meta property="og:type" content="website" />
-      <meta property="og:image" content="https://www.bankscart.com/favicon-32x32.png" />
+      <meta data-rh="true" property="og:title" content={meta.title} />
+      <meta data-rh="true" property="og:description" content={meta.description} />
+      <meta data-rh="true" property="og:url" content={currentUrl} />
+      <meta data-rh="true" property="og:type" content="website" />
+      <meta data-rh="true" property="og:image" content="https://www.bankscart.com/favicon-32x32.png" />
 
       {/* Twitter Cards */}
-      <meta name="twitter:card" content="summary" />
-      <meta name="twitter:title" content={meta.title} />
-      <meta name="twitter:description" content={meta.description} />
-      <meta name="twitter:image" content="https://www.bankscart.com/favicon-32x32.png" />
+      <meta data-rh="true" name="twitter:card" content="summary" />
+      <meta data-rh="true" name="twitter:title" content={meta.title} />
+      <meta data-rh="true" name="twitter:description" content={meta.description} />
+      <meta data-rh="true" name="twitter:image" content="https://www.bankscart.com/favicon-32x32.png" />
 
       {/* Canonical Link */}
-      <link rel="canonical" href={currentUrl} />
+      <link data-rh="true" rel="canonical" href={currentUrl} />
 
       {/* Dynamic JSON-LD Structured Data Schemas */}
       {jsonLdGraph && jsonLdGraph.map((schema, index) => (

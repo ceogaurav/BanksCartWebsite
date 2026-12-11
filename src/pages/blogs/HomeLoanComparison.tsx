@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function HomeLoanComparison() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Home-Loan-Comparison";
+  const canonicalUrl = "https://www.bankscart.com/blog/home-loan-comparison";
   const articleTitle = "Home Loan Comparison 2026: SBI vs HDFC vs ICICI vs Axis Bank";
   const articleDesc = "Complete 2026 comparison of home loan interest rates, processing fees, loan-to-value ratios, and special concessions across India's top four mortgage lenders.";
 

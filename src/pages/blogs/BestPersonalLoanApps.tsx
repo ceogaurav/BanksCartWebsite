@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function BestPersonalLoanApps() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Best-Personal-Loan-Apps";
+  const canonicalUrl = "https://www.bankscart.com/blog/best-personal-loan-apps";
   const articleTitle = "Best Personal Loan Apps in India 2026: Interest Rates, RBI Safety & Reviews";
   const articleDesc = "Comprehensive review of RBI-registered personal loan apps in India (Navi, KreditBee, MoneyView, Tata Neu). Compare APRs, loan amounts up to ₹20 Lakhs, processing speeds, and Key Fact Statements.";
 

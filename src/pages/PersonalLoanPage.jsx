@@ -19,8 +19,8 @@ import FaqSection from "../components/loans/FaqSection";
 import { Calculator, BarChart3, FileText, TrendingUp, ArrowRight, ShieldCheck, Info } from "lucide-react";
 
 function PersonalLoanPage({ openApplyModal, openEligibilityModal }) {
-  const pageTitle = "Personal Loan Interest Rates: Compare 30+ Banks & Apply Online | BanksCart";
-  const pageDescription = "Compare personal loan interest rates starting from 10.25% p.a. Calculate EMIs, check eligibility across top banks, and apply online with zero physical paperwork.";
+  const pageTitle = "Personal Loan Interest Rates 2026 (From 10.25%) – Compare 30+ Banks | BanksCart";
+  const pageDescription = "Compare 2026 personal loan rates from 10.25% p.a. across SBI, HDFC, ICICI & Axis. Calculate monthly EMI, check eligibility in 2 mins & apply online.";
   const canonicalUrl = "https://www.bankscart.com/loans/personal-loan";
 
   // Structured Data Schemas (Preserved & Enhanced)

@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function LoanMistakesToAvoid() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Loan-Mistakes-To-Avoid";
+  const canonicalUrl = "https://www.bankscart.com/blog/loan-mistakes-to-avoid";
   const articleTitle = "Top 10 Costly Mistakes to Avoid When Taking a Loan in India (2026)";
   const articleDesc = "Avoid major retail borrowing pitfalls: flat vs reducing interest tricks, hard inquiry traps, ignoring APRs, speculative borrowing risks, and foreclosure penalty clauses.";
 

@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 
 export default function LowSalaryHomeLoanGuide() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Low-Salary-Home-Loan-Guide";
+  const canonicalUrl = "https://www.bankscart.com/blog/low-salary-home-loan-guide";
   const articleTitle = "How to Get a Home Loan with a Low Salary in India: 2026 Approval Blueprint";
   const articleDesc = "Complete guide to securing a home loan on low salary (₹15,000 to ₹35,000/month). Learn co-applicant tricks, PMAY 2.0 subsidies, 30-year tenures, and top lenders.";
 

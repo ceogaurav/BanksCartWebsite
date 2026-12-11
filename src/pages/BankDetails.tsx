@@ -105,7 +105,7 @@ const BankDetails: React.FC<BankDetailsProps> = ({ openEligibilityModal }) => {
     }
   ];
 
-  const canonicalUrl = `https://bankscart.com/bank-details/${bank.id}`;
+  const canonicalUrl = `https://www.bankscart.com/bank-details/${bank.id}`;
   const pageTitle = `${bank.name}: Latest Loan Interest Rates, FD Slabs, Customer Care & IFSC | BanksCart`;
   const pageDescription = `Compare ${bank.name} latest Home Loan (${bank.loanRates.find(r => r.type === 'home')?.minRate}% onwards), Personal Loan, Car Loan, and FD rates (up to ${bank.fdSlabs[bank.fdSlabs.length - 1]?.regularRate}%). Check branch network, 24x7 toll-free helpline, and net banking details.`;
 
@@ -139,13 +139,13 @@ const BankDetails: React.FC<BankDetailsProps> = ({ openEligibilityModal }) => {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://bankscart.com/"
+            "item": "https://www.bankscart.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Banks Directory",
-            "item": "https://bankscart.com/banks"
+            "item": "https://www.bankscart.com/banks"
           },
           {
             "@type": "ListItem",

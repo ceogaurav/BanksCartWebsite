@@ -1,0 +1,32 @@
+STATUS: DRAFT / NOT APPROVED FOR SENDING — STRICTLY ON HOLD PENDING EXECUTIVE AUTHORIZATION
+TARGET PUBLICATION: Moneycontrol (Personal Finance Bureau)
+BEAT: Real Estate Mortgages, CIBIL Health & Home Loan Comparison
+DATA ANCHOR: Scheduled Commercial Bank EBLR Spread Matrices & Python Amortization Engine
+
+SUBJECT: Moneycontrol Pitch: The ₹8.46 Lakh spread trap in Indian floating home loans (BanksCart Study)
+
+Dear [Journalist Name],
+
+Your personal finance guides on Moneycontrol are essential reading for Indian homebuyers navigating high property prices and borrowing costs.
+
+The BanksCart Financial Research Group has released a detailed research paper evaluating inter-bank discretionary spreads over the RBI repo rate on floating home loans.
+
+Many borrowers assume that because floating loans are linked to the RBI repo rate (6.50%), borrowing costs are roughly identical across institutions. Our data reveals a critical divergence:
+• Effective published card rates across major lenders range from 8.35% (repo + 1.85% promotional floor) to 9.45% (repo + 2.95% standard tier) depending on credit tiers and lender categories.
+• On a standard ₹50 Lakh / 20-year loan, that 1.10% spread differential accounts for:
+  - An additional ₹3,525.78 in monthly EMI (₹46,443.43 vs ₹42,917.65)
+  - An extra ₹8,46,186.97 in cumulative interest over the loan life
+  - Or a 78-month (6.5-year) tenure increase if EMI payments remain capped at ₹42,917.65.
+• Actionable Advice: Our study provides a clear framework for borrowers to request an internal spread reset with their existing lender for a flat administrative fee (typically ₹1,000–₹5,000 + GST), avoiding costly external balance transfer mortgage deed registration fees.
+
+The complete report, amortization exhibits, and verified tables are accessible at:
+https://www.bankscart.com/research
+
+Could I share our interactive calculator tools and arrange an interview with our research team for your personal finance coverage?
+
+Warm regards,
+
+BanksCart Financial Research Group
+Corporate Communications Desk
+press@bankscart.com | https://www.bankscart.com/research
+New Delhi, India

@@ -82,13 +82,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://bankscart.com/"
+      "item": "https://www.bankscart.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Investments",
-      "item": "https://bankscart.com/investment"
+      "item": "https://www.bankscart.com/investment"
     }
   ]
 };
@@ -102,7 +102,7 @@ const InvestmentsOverviewPage: React.FC = () => {
           name="description" 
           content="Explore and compare India's top investment options. Guaranteed bank fixed deposits, zero-commission mutual funds, Government G-Secs, and Sovereign Gold Bonds." 
         />
-        <link rel="canonical" href="https://bankscart.com/investment" />
+        <link rel="canonical" href="https://www.bankscart.com/investment" />
         <script type="application/ld+json">
           {JSON.stringify(breadcrumbSchema)}
         </script>

@@ -90,7 +90,7 @@ const BankDirectoryPage: React.FC<BankDirectoryPageProps> = ({ openEligibilityMo
     }
   ];
 
-  const canonicalUrl = "https://bankscart.com/banks";
+  const canonicalUrl = "https://www.bankscart.com/banks";
   const pageTitle = "All-India Commercial Banks Directory (2026): Interest Rates, Branches & Contact | BanksCart";
   const pageDescription = "Explore the complete directory of Indian commercial banks, public sector PSUs, private lenders, and small finance banks. Compare latest Home Loan, Personal Loan, FD, and Savings rates with contact details and IFSC prefixes.";
 
@@ -105,9 +105,9 @@ const BankDirectoryPage: React.FC<BankDirectoryPageProps> = ({ openEligibilityMo
         "description": pageDescription,
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://bankscart.com/#website",
+          "@id": "https://www.bankscart.com/#website",
           "name": "BanksCart",
-          "url": "https://bankscart.com"
+          "url": "https://www.bankscart.com"
         }
       },
       {
@@ -117,7 +117,7 @@ const BankDirectoryPage: React.FC<BankDirectoryPageProps> = ({ openEligibilityMo
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://bankscart.com/"
+            "item": "https://www.bankscart.com/"
           },
           {
             "@type": "ListItem",

@@ -1,0 +1,405 @@
+{
+  "audit_phase": "3.1.2A.1",
+  "total_cases": 28,
+  "passed_cases": 28,
+  "failed_cases": 0,
+  "results": [
+    {
+      "id": "EC-01",
+      "name": "Zero-interest loan",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "0.0",
+        "tenure": "240"
+      },
+      "expected_behavior": "Handled cleanly: EMI = P/n = \u20b920,833.33, Total Interest = \u20b90.00",
+      "production_engine_result": "Crashed (ZeroDivisionError: float division by zero)",
+      "reference_engine_result": "Success: EMI=\u20b920,833.33, Int=\u20b90.00",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-02",
+      "name": "Zero principal",
+      "inputs": {
+        "principal": "0.0",
+        "rate": "8.35",
+        "tenure": "240"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (principal must be > 0)",
+      "production_engine_result": "Silent return: EMI=0.0, Int=0.0",
+      "reference_engine_result": "Raised InvalidLoanParameterError: Principal must be strictly positive (> 0), got 0",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-03",
+      "name": "Negative principal",
+      "inputs": {
+        "principal": "-5000000.0",
+        "rate": "8.35",
+        "tenure": "240"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (principal must be > 0)",
+      "production_engine_result": "Silent return: EMI=-42917.65, Int=-5300235.55",
+      "reference_engine_result": "Raised InvalidLoanParameterError: Principal must be strictly positive (> 0), got -5000000",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-04",
+      "name": "Negative interest rate",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "-8.35",
+        "tenure": "240"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (rate cannot be negative)",
+      "production_engine_result": "Silent return: EMI=8010.48, Int=-3077484.16",
+      "reference_engine_result": "Raised InvalidLoanParameterError: Annual interest rate cannot be negative, got -8.35",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-05",
+      "name": "Zero tenure",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "8.35",
+        "tenure": "0"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (tenure must be > 0)",
+      "production_engine_result": "Crashed (ZeroDivisionError: float division by zero)",
+      "reference_engine_result": "Raised InvalidLoanParameterError: 'tenure_months' must be strictly positive (> 0), got 0",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-06",
+      "name": "Negative tenure",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "8.35",
+        "tenure": "-240"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (tenure must be > 0)",
+      "production_engine_result": "Silent return: EMI=-8125.98, Int=-3049764.45",
+      "reference_engine_result": "Raised InvalidLoanParameterError: 'tenure_months' must be strictly positive (> 0), got -240",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-07",
+      "name": "Non-integer float tenure",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "8.35",
+        "tenure": "240.5"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (tenure must be integer)",
+      "production_engine_result": "Silent return: EMI=42882.98, Int=5313357.24",
+      "reference_engine_result": "Raised InvalidLoanParameterError: 'tenure_months' must be an integer, got non-integer float: 240.5",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-08",
+      "name": "Missing inputs (None)",
+      "inputs": {
+        "principal": "None",
+        "rate": "8.35",
+        "tenure": "240"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (parameter cannot be None)",
+      "production_engine_result": "Crashed (TypeError: unsupported operand type(s) for *: 'NoneType' and 'float')",
+      "reference_engine_result": "Raised InvalidLoanParameterError: Missing required parameter: 'principal' cannot be None",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-09",
+      "name": "Non-finite floating-point inputs (NaN)",
+      "inputs": {
+        "principal": "float('nan')",
+        "rate": "8.35",
+        "tenure": "240"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (parameter must be finite)",
+      "production_engine_result": "Silent return: EMI=nan, Int=nan",
+      "reference_engine_result": "Raised InvalidLoanParameterError: Parameter 'principal' must be finite, got nan",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-10",
+      "name": "Zero monthly payment",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "8.35",
+        "payment": "0.0"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (payment must be > 0)",
+      "production_engine_result": "Crashed (ZeroDivisionError: float division by zero)",
+      "reference_engine_result": "Raised InvalidLoanParameterError: Monthly payment must be strictly positive (> 0), got 0",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-11",
+      "name": "Negative monthly payment",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "8.35",
+        "payment": "-1000.0"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (payment must be > 0)",
+      "production_engine_result": "Silent return: months=1500, last_bal=169249297448.56",
+      "reference_engine_result": "Raised InvalidLoanParameterError: Monthly payment must be strictly positive (> 0), got -1000",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-12",
+      "name": "Monthly payment below accrued interest",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "8.35",
+        "payment": "10000.0"
+      },
+      "expected_behavior": "Rejected with NonAmortizingLoanError (payment <= Month 1 interest)",
+      "production_engine_result": "Silent return: months=1500, last_bal=117234752016.17",
+      "reference_engine_result": "Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (\u20b910000.00) <= Month 1 interest (\u20b934791.67). Principal reduction is impossible.",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-13",
+      "name": "Monthly payment equal to accrued interest",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "8.35",
+        "payment": "34791.66666666667"
+      },
+      "expected_behavior": "Rejected with NonAmortizingLoanError (principal cannot be reduced)",
+      "production_engine_result": "Silent return: months=1500, last_bal=5000000.0",
+      "reference_engine_result": "Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (\u20b934791.67) <= Month 1 interest (\u20b934791.67). Principal reduction is impossible.",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-14",
+      "name": "Monthly payment just above accrued interest",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "8.35",
+        "payment": "I_1 + 1.00",
+        "max_months": "1500"
+      },
+      "expected_behavior": "Raises RepaymentHorizonExceededError when safety limit is reached",
+      "production_engine_result": "Silent return: months=1500, last_bal=271404.96",
+      "reference_engine_result": "Raised RepaymentHorizonExceededError: Loan amortizes but did not complete repayment within configured maximum horizon (1500 months). Unpaid balance remains \u20b9271404.96.",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-15",
+      "name": "Extremely high interest rate (1000%)",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "1000.0",
+        "tenure": "240"
+      },
+      "expected_behavior": "Computes exact EMI: \u20b94,166,666.67",
+      "production_engine_result": "Silent return: EMI=4166666.67, Int=995000000.0",
+      "reference_engine_result": "Success: EMI=\u20b94,166,666.67, Int=\u20b9995,000,000.00",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-16",
+      "name": "Very long tenure (1200 months / 100 years)",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "8.35",
+        "tenure": "1200"
+      },
+      "expected_behavior": "Computes exact EMI: \u20b934,800.13",
+      "production_engine_result": "Silent return: EMI=34800.13, Int=36760161.59",
+      "reference_engine_result": "Success: EMI=\u20b934,800.13, Int=\u20b936,760,161.59",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-17",
+      "name": "Final payment smaller than regular EMI",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "8.35",
+        "payment": "42917.65"
+      },
+      "expected_behavior": "Month 240 final payment is \u20b942,916.49 (Conv A) / \u20b942,916.54 (Conv B), balance reaches 0.00",
+      "production_engine_result": "Silent return: months=240, last_bal=0.0",
+      "reference_engine_result": "Success: months=240, Int=\u20b95,300,234.84",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-18",
+      "name": "Principal discharged exactly on monthly boundary",
+      "inputs": {
+        "principal": "1000.0",
+        "rate": "12.0",
+        "payment": "1010.0"
+      },
+      "expected_behavior": "Discharges in exactly 1 month with closing balance \u20b90.00",
+      "production_engine_result": "Silent return: months=1, last_bal=0.0",
+      "reference_engine_result": "Success: months=1, Int=\u20b910.00",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-19",
+      "name": "Zero-interest fixed-payment tenure",
+      "inputs": {
+        "principal": "5000000.0",
+        "rate": "0.0",
+        "payment": "25000.0"
+      },
+      "expected_behavior": "Discharges in exactly 200 months with zero total interest",
+      "production_engine_result": "Crashed (ZeroDivisionError: float division by zero)",
+      "reference_engine_result": "Success: months=200, Int=\u20b90.00",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-20",
+      "name": "Decimal fractional tenure rejection",
+      "inputs": {
+        "principal": "5000000",
+        "rate": "8.35",
+        "tenure": "Decimal('240.5')"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (fractional Decimal must not be silently truncated)",
+      "production_engine_result": "Silent return: EMI=42882.98, Int=5313357.24",
+      "reference_engine_result": "Raised InvalidLoanParameterError: 'tenure_months' must be an integer, got fractional Decimal: 240.5",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-21",
+      "name": "Decimal NaN and Infinity rejection",
+      "inputs": {
+        "principal": "Decimal('NaN')",
+        "rate": "8.35",
+        "tenure": "240"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (NaN/Infinity not allowed)",
+      "production_engine_result": "Silent return: EMI=nan, Int=nan",
+      "reference_engine_result": "Raised InvalidLoanParameterError: Parameter 'principal' cannot be NaN or Infinite",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-22",
+      "name": "Boolean input rejection",
+      "inputs": {
+        "principal": "5000000",
+        "rate": "8.35",
+        "tenure": "True"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (Booleans strictly forbidden for numeric parameters)",
+      "production_engine_result": "Silent return: EMI=5034791.67, Int=34791.67",
+      "reference_engine_result": "Raised InvalidLoanParameterError: Invalid type for 'tenure_months': Boolean values are not allowed",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-23",
+      "name": "Invalid prepayment convention rejection",
+      "inputs": {
+        "principal": "5000000",
+        "rate": "8.85",
+        "tenure": "240",
+        "convention": "XYZ"
+      },
+      "expected_behavior": "Rejected with InvalidLoanParameterError (must be 'A' or 'B')",
+      "production_engine_result": "Silent return: N/A (production engine does not take convention argument)",
+      "reference_engine_result": "Raised InvalidLoanParameterError: Invalid amortization convention 'XYZ'. Must be 'A' or 'B'",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-24",
+      "name": "Maximum repayment horizon exceeded",
+      "inputs": {
+        "principal": "5000000",
+        "rate": "8.35",
+        "payment": "42917.65",
+        "max_months": "50"
+      },
+      "expected_behavior": "Raises RepaymentHorizonExceededError when max_months=50 is reached before 240 months",
+      "production_engine_result": "Silent return: N/A (production engine has hardcoded 1500 limit)",
+      "reference_engine_result": "Raised RepaymentHorizonExceededError: Loan amortizes but did not complete repayment within configured maximum horizon (50 months). Unpaid balance remains \u20b94516050.66.",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-25",
+      "name": "Convention B initial interest rounding boundary",
+      "inputs": {
+        "principal": "5000000",
+        "rate": "8.35",
+        "payment": "34791.67",
+        "convention": "B"
+      },
+      "expected_behavior": "Rejected with NonAmortizingLoanError (pmt <= quantize(P*r) leaves \u20b90.00 principal)",
+      "production_engine_result": "Silent return: months=1500, last_bal=4984238.02",
+      "reference_engine_result": "Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (\u20b934791.67) <= Month 1 interest (\u20b934791.67). Principal reduction is impossible.",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-26",
+      "name": "Convention B prepayment savings consistency",
+      "inputs": {
+        "principal": "5000000",
+        "rate": "8.85",
+        "tenure": "240",
+        "convention": "B"
+      },
+      "expected_behavior": "Strategy A saves \u20b911,18,242.37; Strategy B saves \u20b911,83,952.65 against Convention B baseline",
+      "production_engine_result": "Silent return: N/A (production engine mixes conventions)",
+      "reference_engine_result": "Success: Strat A: 199m, saved=\u20b91,118,242.37 | Strat B: 197m, saved=\u20b91,183,952.65",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-27",
+      "name": "Convention A prepayment reconciliation",
+      "inputs": {
+        "principal": "5000000",
+        "rate": "8.85",
+        "tenure": "240",
+        "convention": "A"
+      },
+      "expected_behavior": "Strategy A saves \u20b911,18,242.64; Strategy B saves \u20b911,83,952.18 against Convention A baseline",
+      "production_engine_result": "Silent return: Strat A: 199m, saved=\u20b91118242.64 | Strat B: 197m, saved=\u20b91183952.18",
+      "reference_engine_result": "Success: Strat A: 199m, saved=\u20b91,118,242.64 | Strat B: 197m, saved=\u20b91,183,952.18",
+      "verification_status": "PASS",
+      "error_detail": null
+    },
+    {
+      "id": "EC-28",
+      "name": "Non-amortizing vs horizon exceeded classification",
+      "inputs": {
+        "principal": "5000000",
+        "rate": "8.35"
+      },
+      "expected_behavior": "Distinguishes NonAmortizingLoanError (impossible) from RepaymentHorizonExceededError (slow)",
+      "production_engine_result": "Silent return: N/A",
+      "reference_engine_result": "Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (\u20b910000.00) <= Month 1 interest (\u20b934791.67). Principal reduction is impossible.",
+      "verification_status": "PASS",
+      "error_detail": null
+    }
+  ]
+}

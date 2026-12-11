@@ -1,0 +1,588 @@
+================================================================================
+BANKSCART PHASE 3.1.2A.1 FORENSIC REPRODUCTION EXECUTION LOG
+Generated: 2026-11-10T13:30:59.237059
+Python Version: 3.9.6 (default, Oct 19 2026, 19:18:13) 
+[Clang 21.0.0 (clang-2100.4.1.1)]
+Operating System: Darwin 27.2.0 (arm64)
+Workspace Directory: /Users/apple/Downloads/BANKSCART WEBSITE
+================================================================================
+
+--- FILE INTEGRITY HASH REGISTER ---
+tools/research-engine/amortization_engine.py:
+  Size: 20678 bytes
+  SHA-256: c30e380d99b42527f504d693803e19abe5b2819ff7207bbd84e5e387bec89cde
+tools/research-engine/datasets/amortization_tables_audit.json:
+  Size: 909283 bytes
+  SHA-256: 41631f2545e0f5b2d96c02972142e2816891bd3376c1924b67f2e8478c44994c
+tools/research-engine/audit/decimal_reference_engine.py:
+  Size: 23653 bytes
+  SHA-256: 0dea2d761f70e0af692fe55421626954abeda5ca2af42f160cfe8e0054aaa42b
+tools/research-engine/audit/phase-3.1.2A.1/decimal_reference_engine_v2.py:
+  Size: 40485 bytes
+  SHA-256: 8082456819396305e9b38309c1f55004d7230448e99e4b9d56b7aa7eb38e59d2
+tools/research-engine/audit/phase-3.1.2A.1/test_reference_engine_v2.py:
+  Size: 16659 bytes
+  SHA-256: a740d261ab7872a6231a277d1a9355ad142fee39538e832fdcd5837b2bb32c40
+tools/research-engine/audit/phase-3.1.2A.1/test_edge_cases_v2.py:
+  Size: 30305 bytes
+  SHA-256: 6d80a68570122d2a9c4f38abf8e30b1c8bf6cab6d3cedabcdeb0fd17e0c00f38
+tools/research-engine/audit/phase-3.1.2A.1/edge_case_results.json:
+  Size: 16457 bytes
+  SHA-256: 4363c91cc250f8750e75cd58487da58a0f9263cc0980a9c42148a893174cf9a6
+tools/research-engine/audit/phase-3.1.2A.1/discrepancy_register_phase_3_1_2A_1.json:
+  Size: 8586 bytes
+  SHA-256: aeaca00d6a6ea3875215b9057238e9279ed58d99cde6ed64387e5cff8b488b5a
+
+================================================================================
+
+--- COMMAND EXECUTION: Reference Test Suite V2 (Standard Mode) ---
+Exact Command: python3 tools/research-engine/audit/phase-3.1.2A.1/test_reference_engine_v2.py
+Execution Time: 0:00:00.035940
+Exit Code: 0
+Standard Output:
+=====================================================================================
+BANKSCART PURE DECIMAL REFERENCE TEST SUITE V2 (PHASE 3.1.2A.1)
+Python Optimization Mode (__debug__): True
+=====================================================================================
+
+[Suite 1] Closed-Form French Amortization Benchmarks & Rounding Modes:
+  Rate  8.35%: EMI = ₹42,917.65 | Total Interest = ₹5,300,235.55 [PASS across HALF_UP & HALF_EVEN]
+  Rate  8.85%: EMI = ₹44,505.08 | Total Interest = ₹5,681,219.14 [PASS across HALF_UP & HALF_EVEN]
+  Rate  9.15%: EMI = ₹45,469.78 | Total Interest = ₹5,912,746.53 [PASS across HALF_UP & HALF_EVEN]
+  Rate  9.45%: EMI = ₹46,443.43 | Total Interest = ₹6,146,422.51 [PASS across HALF_UP & HALF_EVEN]
+  Rate 10.25%: EMI = ₹49,082.17 | Total Interest = ₹6,779,720.64 [PASS across HALF_UP & HALF_EVEN]
+
+[Suite 2] Scenario A Benchmarks (Full-precision monthly reducing-balance recurrence):
+  Scenario A Discrete Months: 318 [PASS]
+  Scenario A Total Interest: ₹8647635.73 [PASS]
+  Scenario A Additional Interest: ₹3,347,400.18 [PASS]
+  Scenario A Month 240 Unpaid Balance: ₹2494033.65 [PASS]
+  Scenario A Month 318 Final Payment: ₹42741.27 [PASS]
+
+[Suite 3] Scenario B Convention A Benchmarks (Fixed Payment = ₹42,917.65):
+  Method 1 (Round of raw continuous difference):    ₹3,347,398.82 [PASS - PROVED ₹33,47,398.82]
+  Method 2 (Difference of displayed 2-dec totals):  ₹3,347,398.83 [PASS - PROVED ₹33,47,398.83]
+  Baseline Month 240 Final Payment: ₹42916.49 [PASS]
+  Elevated Month 240 Closing Balance: ₹2494032.32 [PASS]
+  Elevated Month 318 Final Payment: ₹42738.62 [PASS]
+
+[Suite 4] Scenario B Convention B Benchmarks (Monthly paise-quantized ledger recurrence):
+  Convention B Baseline Total Interest: ₹5300234.89 [PASS]
+  Convention B Elevated Total Interest: ₹8647633.26 [PASS]
+  Convention B Additional Interest: ₹3,347,398.37 [PASS]
+  Convention B Baseline Final Payment: ₹42916.54 [PASS]
+  Convention B Month 240 Closing Balance: ₹2494032.10 [PASS]
+  Convention B Month 318 Final Payment: ₹42738.21 [PASS]
+
+[Suite 5] Rigorous Invariant Verification on Convention B Schedule (318 rows):
+  All 318 rows passed 100% strict mathematical equality invariants (tolerance = 0.000000 paise) [PASS]
+
+[Suite 6] Prepayment Strategy Reconciliation & Baseline Consistency:
+  Convention A Strat A Savings: ₹1118242.64 (tenure 199m) [PASS]
+  Convention A Strat B Savings: ₹1183952.18 (tenure 197m) [PASS]
+  Convention B Strat A Savings: ₹1118242.37 (same-conv base ₹56,81,218.76) [PASS]
+  Convention B Strat B Savings: ₹1183952.65 (same-conv base ₹56,81,218.76) [PASS]
+
+=====================================================================================
+ALL TESTS PASSED! Total Assertions Verified: 2283 (100% SUCCESS)
+=====================================================================================
+Standard Error:
+[Empty / None]
+
+--------------------------------------------------------------------------------
+
+--- COMMAND EXECUTION: Reference Test Suite V2 (Optimized -O Mode) ---
+Exact Command: python3 -O tools/research-engine/audit/phase-3.1.2A.1/test_reference_engine_v2.py
+Execution Time: 0:00:00.034648
+Exit Code: 0
+Standard Output:
+=====================================================================================
+BANKSCART PURE DECIMAL REFERENCE TEST SUITE V2 (PHASE 3.1.2A.1)
+Python Optimization Mode (__debug__): False
+NOTICE: Executing under python -O. Explicit verification asserts remain active.
+=====================================================================================
+
+[Suite 1] Closed-Form French Amortization Benchmarks & Rounding Modes:
+  Rate  8.35%: EMI = ₹42,917.65 | Total Interest = ₹5,300,235.55 [PASS across HALF_UP & HALF_EVEN]
+  Rate  8.85%: EMI = ₹44,505.08 | Total Interest = ₹5,681,219.14 [PASS across HALF_UP & HALF_EVEN]
+  Rate  9.15%: EMI = ₹45,469.78 | Total Interest = ₹5,912,746.53 [PASS across HALF_UP & HALF_EVEN]
+  Rate  9.45%: EMI = ₹46,443.43 | Total Interest = ₹6,146,422.51 [PASS across HALF_UP & HALF_EVEN]
+  Rate 10.25%: EMI = ₹49,082.17 | Total Interest = ₹6,779,720.64 [PASS across HALF_UP & HALF_EVEN]
+
+[Suite 2] Scenario A Benchmarks (Full-precision monthly reducing-balance recurrence):
+  Scenario A Discrete Months: 318 [PASS]
+  Scenario A Total Interest: ₹8647635.73 [PASS]
+  Scenario A Additional Interest: ₹3,347,400.18 [PASS]
+  Scenario A Month 240 Unpaid Balance: ₹2494033.65 [PASS]
+  Scenario A Month 318 Final Payment: ₹42741.27 [PASS]
+
+[Suite 3] Scenario B Convention A Benchmarks (Fixed Payment = ₹42,917.65):
+  Method 1 (Round of raw continuous difference):    ₹3,347,398.82 [PASS - PROVED ₹33,47,398.82]
+  Method 2 (Difference of displayed 2-dec totals):  ₹3,347,398.83 [PASS - PROVED ₹33,47,398.83]
+  Baseline Month 240 Final Payment: ₹42916.49 [PASS]
+  Elevated Month 240 Closing Balance: ₹2494032.32 [PASS]
+  Elevated Month 318 Final Payment: ₹42738.62 [PASS]
+
+[Suite 4] Scenario B Convention B Benchmarks (Monthly paise-quantized ledger recurrence):
+  Convention B Baseline Total Interest: ₹5300234.89 [PASS]
+  Convention B Elevated Total Interest: ₹8647633.26 [PASS]
+  Convention B Additional Interest: ₹3,347,398.37 [PASS]
+  Convention B Baseline Final Payment: ₹42916.54 [PASS]
+  Convention B Month 240 Closing Balance: ₹2494032.10 [PASS]
+  Convention B Month 318 Final Payment: ₹42738.21 [PASS]
+
+[Suite 5] Rigorous Invariant Verification on Convention B Schedule (318 rows):
+  All 318 rows passed 100% strict mathematical equality invariants (tolerance = 0.000000 paise) [PASS]
+
+[Suite 6] Prepayment Strategy Reconciliation & Baseline Consistency:
+  Convention A Strat A Savings: ₹1118242.64 (tenure 199m) [PASS]
+  Convention A Strat B Savings: ₹1183952.18 (tenure 197m) [PASS]
+  Convention B Strat A Savings: ₹1118242.37 (same-conv base ₹56,81,218.76) [PASS]
+  Convention B Strat B Savings: ₹1183952.65 (same-conv base ₹56,81,218.76) [PASS]
+
+=====================================================================================
+ALL TESTS PASSED! Total Assertions Verified: 2283 (100% SUCCESS)
+=====================================================================================
+Standard Error:
+[Empty / None]
+
+--------------------------------------------------------------------------------
+
+--- COMMAND EXECUTION: 28-Point Edge-Case Verification Suite (Standard Mode) ---
+Exact Command: python3 tools/research-engine/audit/phase-3.1.2A.1/test_edge_cases_v2.py
+Execution Time: 0:00:00.043389
+Exit Code: 0
+Standard Output:
+=====================================================================================
+BANKSCART 28-POINT INDEPENDENT EDGE-CASE VERIFICATION SUITE (PHASE 3.1.2A.1)
+Python Optimization Mode (__debug__): True
+=====================================================================================
+
+[EC-01] Zero-interest loan
+  Inputs: {'principal': 5000000.0, 'rate': 0.0, 'tenure': 240}
+  Expected Reference Behavior: Handled cleanly: EMI = P/n = ₹20,833.33, Total Interest = ₹0.00
+  Production Engine: Crashed (ZeroDivisionError: float division by zero)
+  Reference Engine:  Success: EMI=₹20,833.33, Int=₹0.00
+  Verification Result: PASS
+
+[EC-02] Zero principal
+  Inputs: {'principal': 0.0, 'rate': 8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (principal must be > 0)
+  Production Engine: Silent return: EMI=0.0, Int=0.0
+  Reference Engine:  Raised InvalidLoanParameterError: Principal must be strictly positive (> 0), got 0
+  Verification Result: PASS
+
+[EC-03] Negative principal
+  Inputs: {'principal': -5000000.0, 'rate': 8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (principal must be > 0)
+  Production Engine: Silent return: EMI=-42917.65, Int=-5300235.55
+  Reference Engine:  Raised InvalidLoanParameterError: Principal must be strictly positive (> 0), got -5000000
+  Verification Result: PASS
+
+[EC-04] Negative interest rate
+  Inputs: {'principal': 5000000.0, 'rate': -8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (rate cannot be negative)
+  Production Engine: Silent return: EMI=8010.48, Int=-3077484.16
+  Reference Engine:  Raised InvalidLoanParameterError: Annual interest rate cannot be negative, got -8.35
+  Verification Result: PASS
+
+[EC-05] Zero tenure
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'tenure': 0}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (tenure must be > 0)
+  Production Engine: Crashed (ZeroDivisionError: float division by zero)
+  Reference Engine:  Raised InvalidLoanParameterError: 'tenure_months' must be strictly positive (> 0), got 0
+  Verification Result: PASS
+
+[EC-06] Negative tenure
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'tenure': -240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (tenure must be > 0)
+  Production Engine: Silent return: EMI=-8125.98, Int=-3049764.45
+  Reference Engine:  Raised InvalidLoanParameterError: 'tenure_months' must be strictly positive (> 0), got -240
+  Verification Result: PASS
+
+[EC-07] Non-integer float tenure
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'tenure': 240.5}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (tenure must be integer)
+  Production Engine: Silent return: EMI=42882.98, Int=5313357.24
+  Reference Engine:  Raised InvalidLoanParameterError: 'tenure_months' must be an integer, got non-integer float: 240.5
+  Verification Result: PASS
+
+[EC-08] Missing inputs (None)
+  Inputs: {'principal': None, 'rate': 8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (parameter cannot be None)
+  Production Engine: Crashed (TypeError: unsupported operand type(s) for *: 'NoneType' and 'float')
+  Reference Engine:  Raised InvalidLoanParameterError: Missing required parameter: 'principal' cannot be None
+  Verification Result: PASS
+
+[EC-09] Non-finite floating-point inputs (NaN)
+  Inputs: {'principal': "float('nan')", 'rate': 8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (parameter must be finite)
+  Production Engine: Silent return: EMI=nan, Int=nan
+  Reference Engine:  Raised InvalidLoanParameterError: Parameter 'principal' must be finite, got nan
+  Verification Result: PASS
+
+[EC-10] Zero monthly payment
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': 0.0}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (payment must be > 0)
+  Production Engine: Crashed (ZeroDivisionError: float division by zero)
+  Reference Engine:  Raised InvalidLoanParameterError: Monthly payment must be strictly positive (> 0), got 0
+  Verification Result: PASS
+
+[EC-11] Negative monthly payment
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': -1000.0}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (payment must be > 0)
+  Production Engine: Silent return: months=1500, last_bal=169249297448.56
+  Reference Engine:  Raised InvalidLoanParameterError: Monthly payment must be strictly positive (> 0), got -1000
+  Verification Result: PASS
+
+[EC-12] Monthly payment below accrued interest
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': 10000.0}
+  Expected Reference Behavior: Rejected with NonAmortizingLoanError (payment <= Month 1 interest)
+  Production Engine: Silent return: months=1500, last_bal=117234752016.17
+  Reference Engine:  Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (₹10000.00) <= Month 1 interest (₹34791.67). Principal reduction is impossible.
+  Verification Result: PASS
+
+[EC-13] Monthly payment equal to accrued interest
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': 34791.66666666667}
+  Expected Reference Behavior: Rejected with NonAmortizingLoanError (principal cannot be reduced)
+  Production Engine: Silent return: months=1500, last_bal=5000000.0
+  Reference Engine:  Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (₹34791.67) <= Month 1 interest (₹34791.67). Principal reduction is impossible.
+  Verification Result: PASS
+
+[EC-14] Monthly payment just above accrued interest
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': 'I_1 + 1.00', 'max_months': 1500}
+  Expected Reference Behavior: Raises RepaymentHorizonExceededError when safety limit is reached
+  Production Engine: Silent return: months=1500, last_bal=271404.96
+  Reference Engine:  Raised RepaymentHorizonExceededError: Loan amortizes but did not complete repayment within configured maximum horizon (1500 months). Unpaid balance remains ₹271404.96.
+  Verification Result: PASS
+
+[EC-15] Extremely high interest rate (1000%)
+  Inputs: {'principal': 5000000.0, 'rate': 1000.0, 'tenure': 240}
+  Expected Reference Behavior: Computes exact EMI: ₹4,166,666.67
+  Production Engine: Silent return: EMI=4166666.67, Int=995000000.0
+  Reference Engine:  Success: EMI=₹4,166,666.67, Int=₹995,000,000.00
+  Verification Result: PASS
+
+[EC-16] Very long tenure (1200 months / 100 years)
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'tenure': 1200}
+  Expected Reference Behavior: Computes exact EMI: ₹34,800.13
+  Production Engine: Silent return: EMI=34800.13, Int=36760161.59
+  Reference Engine:  Success: EMI=₹34,800.13, Int=₹36,760,161.59
+  Verification Result: PASS
+
+[EC-17] Final payment smaller than regular EMI
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': 42917.65}
+  Expected Reference Behavior: Month 240 final payment is ₹42,916.49 (Conv A) / ₹42,916.54 (Conv B), balance reaches 0.00
+  Production Engine: Silent return: months=240, last_bal=0.0
+  Reference Engine:  Success: months=240, Int=₹5,300,234.84
+  Verification Result: PASS
+
+[EC-18] Principal discharged exactly on monthly boundary
+  Inputs: {'principal': 1000.0, 'rate': 12.0, 'payment': 1010.0}
+  Expected Reference Behavior: Discharges in exactly 1 month with closing balance ₹0.00
+  Production Engine: Silent return: months=1, last_bal=0.0
+  Reference Engine:  Success: months=1, Int=₹10.00
+  Verification Result: PASS
+
+[EC-19] Zero-interest fixed-payment tenure
+  Inputs: {'principal': 5000000.0, 'rate': 0.0, 'payment': 25000.0}
+  Expected Reference Behavior: Discharges in exactly 200 months with zero total interest
+  Production Engine: Crashed (ZeroDivisionError: float division by zero)
+  Reference Engine:  Success: months=200, Int=₹0.00
+  Verification Result: PASS
+
+[EC-20] Decimal fractional tenure rejection
+  Inputs: {'principal': 5000000, 'rate': 8.35, 'tenure': "Decimal('240.5')"}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (fractional Decimal must not be silently truncated)
+  Production Engine: Silent return: EMI=42882.98, Int=5313357.24
+  Reference Engine:  Raised InvalidLoanParameterError: 'tenure_months' must be an integer, got fractional Decimal: 240.5
+  Verification Result: PASS
+
+[EC-21] Decimal NaN and Infinity rejection
+  Inputs: {'principal': "Decimal('NaN')", 'rate': 8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (NaN/Infinity not allowed)
+  Production Engine: Silent return: EMI=nan, Int=nan
+  Reference Engine:  Raised InvalidLoanParameterError: Parameter 'principal' cannot be NaN or Infinite
+  Verification Result: PASS
+
+[EC-22] Boolean input rejection
+  Inputs: {'principal': 5000000, 'rate': 8.35, 'tenure': True}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (Booleans strictly forbidden for numeric parameters)
+  Production Engine: Silent return: EMI=5034791.67, Int=34791.67
+  Reference Engine:  Raised InvalidLoanParameterError: Invalid type for 'tenure_months': Boolean values are not allowed
+  Verification Result: PASS
+
+[EC-23] Invalid prepayment convention rejection
+  Inputs: {'principal': 5000000, 'rate': 8.85, 'tenure': 240, 'convention': 'XYZ'}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (must be 'A' or 'B')
+  Production Engine: Silent return: N/A (production engine does not take convention argument)
+  Reference Engine:  Raised InvalidLoanParameterError: Invalid amortization convention 'XYZ'. Must be 'A' or 'B'
+  Verification Result: PASS
+
+[EC-24] Maximum repayment horizon exceeded
+  Inputs: {'principal': 5000000, 'rate': 8.35, 'payment': 42917.65, 'max_months': 50}
+  Expected Reference Behavior: Raises RepaymentHorizonExceededError when max_months=50 is reached before 240 months
+  Production Engine: Silent return: N/A (production engine has hardcoded 1500 limit)
+  Reference Engine:  Raised RepaymentHorizonExceededError: Loan amortizes but did not complete repayment within configured maximum horizon (50 months). Unpaid balance remains ₹4516050.66.
+  Verification Result: PASS
+
+[EC-25] Convention B initial interest rounding boundary
+  Inputs: {'principal': 5000000, 'rate': 8.35, 'payment': 34791.67, 'convention': 'B'}
+  Expected Reference Behavior: Rejected with NonAmortizingLoanError (pmt <= quantize(P*r) leaves ₹0.00 principal)
+  Production Engine: Silent return: months=1500, last_bal=4984238.02
+  Reference Engine:  Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (₹34791.67) <= Month 1 interest (₹34791.67). Principal reduction is impossible.
+  Verification Result: PASS
+
+[EC-26] Convention B prepayment savings consistency
+  Inputs: {'principal': 5000000, 'rate': 8.85, 'tenure': 240, 'convention': 'B'}
+  Expected Reference Behavior: Strategy A saves ₹11,18,242.37; Strategy B saves ₹11,83,952.65 against Convention B baseline
+  Production Engine: Silent return: N/A (production engine mixes conventions)
+  Reference Engine:  Success: Strat A: 199m, saved=₹1,118,242.37 | Strat B: 197m, saved=₹1,183,952.65
+  Verification Result: PASS
+
+[EC-27] Convention A prepayment reconciliation
+  Inputs: {'principal': 5000000, 'rate': 8.85, 'tenure': 240, 'convention': 'A'}
+  Expected Reference Behavior: Strategy A saves ₹11,18,242.64; Strategy B saves ₹11,83,952.18 against Convention A baseline
+  Production Engine: Silent return: Strat A: 199m, saved=₹1118242.64 | Strat B: 197m, saved=₹1183952.18
+  Reference Engine:  Success: Strat A: 199m, saved=₹1,118,242.64 | Strat B: 197m, saved=₹1,183,952.18
+  Verification Result: PASS
+
+[EC-28] Non-amortizing vs horizon exceeded classification
+  Inputs: {'principal': 5000000, 'rate': 8.35}
+  Expected Reference Behavior: Distinguishes NonAmortizingLoanError (impossible) from RepaymentHorizonExceededError (slow)
+  Production Engine: Silent return: N/A
+  Reference Engine:  Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (₹10000.00) <= Month 1 interest (₹34791.67). Principal reduction is impossible.
+  Verification Result: PASS
+
+=====================================================================================
+ALL 28 EDGE CASES EXECUTED!
+Total Cases: 28 | Passed: 28 | Failed: 0
+=====================================================================================
+Results written to: /Users/apple/Downloads/BANKSCART WEBSITE/tools/research-engine/audit/phase-3.1.2A.1/edge_case_results.json
+
+ALL 28 EDGE CASES SUCCESSFULLY VERIFIED (100% PASS RATE)!
+Standard Error:
+[Empty / None]
+
+--------------------------------------------------------------------------------
+
+--- COMMAND EXECUTION: 28-Point Edge-Case Verification Suite (Optimized -O Mode) ---
+Exact Command: python3 -O tools/research-engine/audit/phase-3.1.2A.1/test_edge_cases_v2.py
+Execution Time: 0:00:00.042983
+Exit Code: 0
+Standard Output:
+=====================================================================================
+BANKSCART 28-POINT INDEPENDENT EDGE-CASE VERIFICATION SUITE (PHASE 3.1.2A.1)
+Python Optimization Mode (__debug__): False
+=====================================================================================
+
+[EC-01] Zero-interest loan
+  Inputs: {'principal': 5000000.0, 'rate': 0.0, 'tenure': 240}
+  Expected Reference Behavior: Handled cleanly: EMI = P/n = ₹20,833.33, Total Interest = ₹0.00
+  Production Engine: Crashed (ZeroDivisionError: float division by zero)
+  Reference Engine:  Success: EMI=₹20,833.33, Int=₹0.00
+  Verification Result: PASS
+
+[EC-02] Zero principal
+  Inputs: {'principal': 0.0, 'rate': 8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (principal must be > 0)
+  Production Engine: Silent return: EMI=0.0, Int=0.0
+  Reference Engine:  Raised InvalidLoanParameterError: Principal must be strictly positive (> 0), got 0
+  Verification Result: PASS
+
+[EC-03] Negative principal
+  Inputs: {'principal': -5000000.0, 'rate': 8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (principal must be > 0)
+  Production Engine: Silent return: EMI=-42917.65, Int=-5300235.55
+  Reference Engine:  Raised InvalidLoanParameterError: Principal must be strictly positive (> 0), got -5000000
+  Verification Result: PASS
+
+[EC-04] Negative interest rate
+  Inputs: {'principal': 5000000.0, 'rate': -8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (rate cannot be negative)
+  Production Engine: Silent return: EMI=8010.48, Int=-3077484.16
+  Reference Engine:  Raised InvalidLoanParameterError: Annual interest rate cannot be negative, got -8.35
+  Verification Result: PASS
+
+[EC-05] Zero tenure
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'tenure': 0}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (tenure must be > 0)
+  Production Engine: Crashed (ZeroDivisionError: float division by zero)
+  Reference Engine:  Raised InvalidLoanParameterError: 'tenure_months' must be strictly positive (> 0), got 0
+  Verification Result: PASS
+
+[EC-06] Negative tenure
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'tenure': -240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (tenure must be > 0)
+  Production Engine: Silent return: EMI=-8125.98, Int=-3049764.45
+  Reference Engine:  Raised InvalidLoanParameterError: 'tenure_months' must be strictly positive (> 0), got -240
+  Verification Result: PASS
+
+[EC-07] Non-integer float tenure
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'tenure': 240.5}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (tenure must be integer)
+  Production Engine: Silent return: EMI=42882.98, Int=5313357.24
+  Reference Engine:  Raised InvalidLoanParameterError: 'tenure_months' must be an integer, got non-integer float: 240.5
+  Verification Result: PASS
+
+[EC-08] Missing inputs (None)
+  Inputs: {'principal': None, 'rate': 8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (parameter cannot be None)
+  Production Engine: Crashed (TypeError: unsupported operand type(s) for *: 'NoneType' and 'float')
+  Reference Engine:  Raised InvalidLoanParameterError: Missing required parameter: 'principal' cannot be None
+  Verification Result: PASS
+
+[EC-09] Non-finite floating-point inputs (NaN)
+  Inputs: {'principal': "float('nan')", 'rate': 8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (parameter must be finite)
+  Production Engine: Silent return: EMI=nan, Int=nan
+  Reference Engine:  Raised InvalidLoanParameterError: Parameter 'principal' must be finite, got nan
+  Verification Result: PASS
+
+[EC-10] Zero monthly payment
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': 0.0}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (payment must be > 0)
+  Production Engine: Crashed (ZeroDivisionError: float division by zero)
+  Reference Engine:  Raised InvalidLoanParameterError: Monthly payment must be strictly positive (> 0), got 0
+  Verification Result: PASS
+
+[EC-11] Negative monthly payment
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': -1000.0}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (payment must be > 0)
+  Production Engine: Silent return: months=1500, last_bal=169249297448.56
+  Reference Engine:  Raised InvalidLoanParameterError: Monthly payment must be strictly positive (> 0), got -1000
+  Verification Result: PASS
+
+[EC-12] Monthly payment below accrued interest
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': 10000.0}
+  Expected Reference Behavior: Rejected with NonAmortizingLoanError (payment <= Month 1 interest)
+  Production Engine: Silent return: months=1500, last_bal=117234752016.17
+  Reference Engine:  Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (₹10000.00) <= Month 1 interest (₹34791.67). Principal reduction is impossible.
+  Verification Result: PASS
+
+[EC-13] Monthly payment equal to accrued interest
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': 34791.66666666667}
+  Expected Reference Behavior: Rejected with NonAmortizingLoanError (principal cannot be reduced)
+  Production Engine: Silent return: months=1500, last_bal=5000000.0
+  Reference Engine:  Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (₹34791.67) <= Month 1 interest (₹34791.67). Principal reduction is impossible.
+  Verification Result: PASS
+
+[EC-14] Monthly payment just above accrued interest
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': 'I_1 + 1.00', 'max_months': 1500}
+  Expected Reference Behavior: Raises RepaymentHorizonExceededError when safety limit is reached
+  Production Engine: Silent return: months=1500, last_bal=271404.96
+  Reference Engine:  Raised RepaymentHorizonExceededError: Loan amortizes but did not complete repayment within configured maximum horizon (1500 months). Unpaid balance remains ₹271404.96.
+  Verification Result: PASS
+
+[EC-15] Extremely high interest rate (1000%)
+  Inputs: {'principal': 5000000.0, 'rate': 1000.0, 'tenure': 240}
+  Expected Reference Behavior: Computes exact EMI: ₹4,166,666.67
+  Production Engine: Silent return: EMI=4166666.67, Int=995000000.0
+  Reference Engine:  Success: EMI=₹4,166,666.67, Int=₹995,000,000.00
+  Verification Result: PASS
+
+[EC-16] Very long tenure (1200 months / 100 years)
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'tenure': 1200}
+  Expected Reference Behavior: Computes exact EMI: ₹34,800.13
+  Production Engine: Silent return: EMI=34800.13, Int=36760161.59
+  Reference Engine:  Success: EMI=₹34,800.13, Int=₹36,760,161.59
+  Verification Result: PASS
+
+[EC-17] Final payment smaller than regular EMI
+  Inputs: {'principal': 5000000.0, 'rate': 8.35, 'payment': 42917.65}
+  Expected Reference Behavior: Month 240 final payment is ₹42,916.49 (Conv A) / ₹42,916.54 (Conv B), balance reaches 0.00
+  Production Engine: Silent return: months=240, last_bal=0.0
+  Reference Engine:  Success: months=240, Int=₹5,300,234.84
+  Verification Result: PASS
+
+[EC-18] Principal discharged exactly on monthly boundary
+  Inputs: {'principal': 1000.0, 'rate': 12.0, 'payment': 1010.0}
+  Expected Reference Behavior: Discharges in exactly 1 month with closing balance ₹0.00
+  Production Engine: Silent return: months=1, last_bal=0.0
+  Reference Engine:  Success: months=1, Int=₹10.00
+  Verification Result: PASS
+
+[EC-19] Zero-interest fixed-payment tenure
+  Inputs: {'principal': 5000000.0, 'rate': 0.0, 'payment': 25000.0}
+  Expected Reference Behavior: Discharges in exactly 200 months with zero total interest
+  Production Engine: Crashed (ZeroDivisionError: float division by zero)
+  Reference Engine:  Success: months=200, Int=₹0.00
+  Verification Result: PASS
+
+[EC-20] Decimal fractional tenure rejection
+  Inputs: {'principal': 5000000, 'rate': 8.35, 'tenure': "Decimal('240.5')"}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (fractional Decimal must not be silently truncated)
+  Production Engine: Silent return: EMI=42882.98, Int=5313357.24
+  Reference Engine:  Raised InvalidLoanParameterError: 'tenure_months' must be an integer, got fractional Decimal: 240.5
+  Verification Result: PASS
+
+[EC-21] Decimal NaN and Infinity rejection
+  Inputs: {'principal': "Decimal('NaN')", 'rate': 8.35, 'tenure': 240}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (NaN/Infinity not allowed)
+  Production Engine: Silent return: EMI=nan, Int=nan
+  Reference Engine:  Raised InvalidLoanParameterError: Parameter 'principal' cannot be NaN or Infinite
+  Verification Result: PASS
+
+[EC-22] Boolean input rejection
+  Inputs: {'principal': 5000000, 'rate': 8.35, 'tenure': True}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (Booleans strictly forbidden for numeric parameters)
+  Production Engine: Silent return: EMI=5034791.67, Int=34791.67
+  Reference Engine:  Raised InvalidLoanParameterError: Invalid type for 'tenure_months': Boolean values are not allowed
+  Verification Result: PASS
+
+[EC-23] Invalid prepayment convention rejection
+  Inputs: {'principal': 5000000, 'rate': 8.85, 'tenure': 240, 'convention': 'XYZ'}
+  Expected Reference Behavior: Rejected with InvalidLoanParameterError (must be 'A' or 'B')
+  Production Engine: Silent return: N/A (production engine does not take convention argument)
+  Reference Engine:  Raised InvalidLoanParameterError: Invalid amortization convention 'XYZ'. Must be 'A' or 'B'
+  Verification Result: PASS
+
+[EC-24] Maximum repayment horizon exceeded
+  Inputs: {'principal': 5000000, 'rate': 8.35, 'payment': 42917.65, 'max_months': 50}
+  Expected Reference Behavior: Raises RepaymentHorizonExceededError when max_months=50 is reached before 240 months
+  Production Engine: Silent return: N/A (production engine has hardcoded 1500 limit)
+  Reference Engine:  Raised RepaymentHorizonExceededError: Loan amortizes but did not complete repayment within configured maximum horizon (50 months). Unpaid balance remains ₹4516050.66.
+  Verification Result: PASS
+
+[EC-25] Convention B initial interest rounding boundary
+  Inputs: {'principal': 5000000, 'rate': 8.35, 'payment': 34791.67, 'convention': 'B'}
+  Expected Reference Behavior: Rejected with NonAmortizingLoanError (pmt <= quantize(P*r) leaves ₹0.00 principal)
+  Production Engine: Silent return: months=1500, last_bal=4984238.02
+  Reference Engine:  Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (₹34791.67) <= Month 1 interest (₹34791.67). Principal reduction is impossible.
+  Verification Result: PASS
+
+[EC-26] Convention B prepayment savings consistency
+  Inputs: {'principal': 5000000, 'rate': 8.85, 'tenure': 240, 'convention': 'B'}
+  Expected Reference Behavior: Strategy A saves ₹11,18,242.37; Strategy B saves ₹11,83,952.65 against Convention B baseline
+  Production Engine: Silent return: N/A (production engine mixes conventions)
+  Reference Engine:  Success: Strat A: 199m, saved=₹1,118,242.37 | Strat B: 197m, saved=₹1,183,952.65
+  Verification Result: PASS
+
+[EC-27] Convention A prepayment reconciliation
+  Inputs: {'principal': 5000000, 'rate': 8.85, 'tenure': 240, 'convention': 'A'}
+  Expected Reference Behavior: Strategy A saves ₹11,18,242.64; Strategy B saves ₹11,83,952.18 against Convention A baseline
+  Production Engine: Silent return: Strat A: 199m, saved=₹1118242.64 | Strat B: 197m, saved=₹1183952.18
+  Reference Engine:  Success: Strat A: 199m, saved=₹1,118,242.64 | Strat B: 197m, saved=₹1,183,952.18
+  Verification Result: PASS
+
+[EC-28] Non-amortizing vs horizon exceeded classification
+  Inputs: {'principal': 5000000, 'rate': 8.35}
+  Expected Reference Behavior: Distinguishes NonAmortizingLoanError (impossible) from RepaymentHorizonExceededError (slow)
+  Production Engine: Silent return: N/A
+  Reference Engine:  Raised NonAmortizingLoanError: Loan is non-amortizing: monthly payment (₹10000.00) <= Month 1 interest (₹34791.67). Principal reduction is impossible.
+  Verification Result: PASS
+
+=====================================================================================
+ALL 28 EDGE CASES EXECUTED!
+Total Cases: 28 | Passed: 28 | Failed: 0
+=====================================================================================
+Results written to: /Users/apple/Downloads/BANKSCART WEBSITE/tools/research-engine/audit/phase-3.1.2A.1/edge_case_results.json
+
+ALL 28 EDGE CASES SUCCESSFULLY VERIFIED (100% PASS RATE)!
+Standard Error:
+[Empty / None]
+
+--------------------------------------------------------------------------------
+
+design-system/bankscart/PHASE-3.1.2A.1-CORRECTION-AND-QA-ADDENDUM.md:
+  SHA-256: 792154c40bf75379b64f0fef28fd393f7d8413f94201c11233e9e8910337655a

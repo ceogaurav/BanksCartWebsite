@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function MSMELoanWithoutCollateral() {
-  const canonicalUrl = "https://www.bankscart.com/blog/MSME-Loan-Without-Collateral";
+  const canonicalUrl = "https://www.bankscart.com/blog/msme-loan-without-collateral";
   const articleTitle = "MSME Loan Without Collateral: CGTMSE & Mudra Schemes Guide (2026)";
   const articleDesc = "Complete 2026 guide to collateral-free MSME business loans: discover how the CGTMSE guarantee covers up to ₹5 Crores, Mudra up to ₹20 Lakhs, eligibility rules, and approval steps.";
 

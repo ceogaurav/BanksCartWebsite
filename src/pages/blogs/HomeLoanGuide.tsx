@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function HomeLoanGuide() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Home-Loan-Guide";
+  const canonicalUrl = "https://www.bankscart.com/blog/home-loan-guide";
   const articleTitle = "Home Loan Interest Rates 2026: Best Banks, Eligibility & EMI Guide";
   const articleDesc = "Complete 2026 guide to home loans in India: compare floating vs fixed interest rates (8.50%+), eligibility criteria, LTV caps, FOIR calculations, and tax benefits under Sec 24(b).";
 

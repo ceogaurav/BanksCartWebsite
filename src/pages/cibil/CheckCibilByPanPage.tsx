@@ -49,7 +49,7 @@ const CheckCibilByPanPage: React.FC = () => {
 
   const pageTitle = "Check CIBIL Score by PAN Card Free Online | BanksCart";
   const pageDescription = "Check your official CIBIL credit score using your PAN Card online for free. 100% safe, instant OTP verification, bank-grade encryption, and zero impact on your credit rating.";
-  const canonicalUrl = "https://bankscart.com/cibil/how-to-check-cibil-score-by-pan-card";
+  const canonicalUrl = "https://www.bankscart.com/cibil/how-to-check-cibil-score-by-pan-card";
 
   const schemaJsonLd = {
     "@context": "https://schema.org",
@@ -62,9 +62,9 @@ const CheckCibilByPanPage: React.FC = () => {
         "description": pageDescription,
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://bankscart.com/#website",
+          "@id": "https://www.bankscart.com/#website",
           "name": "BanksCart",
-          "url": "https://bankscart.com"
+          "url": "https://www.bankscart.com"
         }
       },
       {
@@ -74,13 +74,13 @@ const CheckCibilByPanPage: React.FC = () => {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://bankscart.com/"
+            "item": "https://www.bankscart.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Credit Score",
-            "item": "https://bankscart.com/credit-score"
+            "item": "https://www.bankscart.com/credit-score"
           },
           {
             "@type": "ListItem",

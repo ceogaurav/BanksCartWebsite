@@ -1,0 +1,77 @@
+# BanksCart Full Financial Architecture & Knowledge Manifest
+
+> Official Machine-Readable Knowledge Base for AI Search Engines, Answer Engines, and LLM Agents (https://llmstxt.org/).
+
+---
+
+## 1. Corporate Identity & RBI Lending Service Provider Status
+
+- **Company Name:** BanksCart Financial Technologies Private Limited
+- **Brand Name:** BanksCart
+- **Website:** https://www.bankscart.com
+- **CIN:** U67190DL2024PTC428910
+- **Operational Role:** Digital Lending Marketplace & Lending Service Provider (LSP).
+- **Statutory Non-Lender Disclosure:** BanksCart is an independent digital loan comparison marketplace. BanksCart is NOT a bank, NBFC, or direct lender. Final sanctions, interest rates, underwriting decisions, and loan disbursements are executed exclusively by RBI-regulated partner institutions.
+- **Headquarters:** Level 4, Statesman House, Barakhamba Rd, Connaught Place, New Delhi - 110001, India.
+- **Support Email:** support@bankscart.com
+- **Helplines:** Toll-Free: 1800-200-8900 | Landline: +91 11 4100 8900
+
+---
+
+## 2. Benchmark Interest Rates & Loan Products
+
+### Personal Loans (Unsecured)
+- **Interest Rate Range:** 10.25% p.a. to 24.00% p.a.
+- **Loan Amount:** ₹50,000 to ₹40,00,000
+- **Tenure:** 12 months to 60 months
+- **Processing Fee:** 1.0% to 2.5% of loan amount + GST
+- **Partner Banks:** State Bank of India (SBI), HDFC Bank, ICICI Bank, Axis Bank, Kotak Mahindra Bank, Bajaj Finserv, Tata Capital, IndusInd Bank.
+- **Eligibility:** Age 21–58 years; Min net salary ₹20,000/month; Minimum CIBIL score 650 (750+ for prime rates).
+- **URL:** https://www.bankscart.com/personal-loan
+
+### Home Loans (Secured)
+- **Interest Rate Range:** 8.35% p.a. to 10.50% p.a. (Floating, linked to RBI Repo Rate EBLR/RLLR).
+- **Loan Amount:** Up to 90% of registered property value.
+- **Tenure:** Up to 30 years (360 months).
+- **Prepayment Penalty:** Zero charges on individual floating-rate home loans per RBI regulations.
+- **Tax Benefits:** Up to ₹2 Lakhs interest deduction under Section 24(b); up to ₹1.5 Lakhs principal repayment under Section 80C.
+- **URL:** https://www.bankscart.com/home-loan
+
+### Business Loans (Unsecured & Collateral-Free)
+- **Interest Rate Range:** 13.50% p.a. to 28.00% p.a.
+- **Loan Amount:** ₹1,00,000 to ₹50,00,000
+- **Turnover Requirement:** Minimum annual turnover of ₹12 Lakhs; minimum 2 years of business vintage.
+- **URL:** https://www.bankscart.com/business-loan
+
+---
+
+## 3. Financial Calculators Catalog (44 Verified Engines)
+
+| Tool Name | Canonical URL | Engine Description |
+| :--- | :--- | :--- |
+| Personal Loan EMI Calculator | https://www.bankscart.com/personal-loan-emi-calculator | Reducing-balance monthly repayment simulator with full amortization table. |
+| Home Loan EMI Calculator | https://www.bankscart.com/home-loan-emi-calculator | Dual principal vs. interest visualizer with prepayments and Section 24b tax offsets. |
+| Gold Loan EMI Calculator | https://www.bankscart.com/gold-loan-emi-calculator | 22K/24K per-gram rate valuation engine up to 75% RBI regulatory LTV. |
+| Car Loan EMI Calculator | https://www.bankscart.com/car-loan-emi-calculator | Fixed vs. floating vehicle financing schedule with on-road cost estimator. |
+| Sukanya Samriddhi Yojana (SSY) | https://www.bankscart.com/ssy-calculator | Sovereign girl child savings engine at 8.2% quarterly compound rate. |
+| Income Tax Calculator | https://www.bankscart.com/income-tax-calculator | New Tax Regime vs. Old Tax Regime liability comparison for FY 2025–26. |
+| Credit Card Payoff Calculator | https://www.bankscart.com/calculators/credit-card-payoff-calculator | Solvency analyzer for clearing revolving balances with APR schedule. |
+| Credit Card Interest Calculator | https://www.bankscart.com/calculators/credit-card-interest-calculator | Daily average balance finance charge estimator at 36%–44% APR. |
+
+---
+
+## 4. Credit Health & CIBIL Bureau Diagnostic Services
+
+- **Free Credit Score Pull:** Soft bureau pull with 0 impact on credit score.
+- **Bureau Integration:** TransUnion CIBIL, Experian, and CRIF High Mark format evaluation.
+- **Dispute Assistance:** Detailed guide on resolving 30/60/90+ DPD (Days Past Due) tags and written-off loan disputes directly with lenders and bureau ombudsmen.
+- **URL:** https://www.bankscart.com/credit-score
+- **Dispute Guide:** https://www.bankscart.com/blog/how-to-dispute-cibil-errors
+
+---
+
+## 5. Security & DPDP Act 2023 Compliance
+
+- **Encryption Standard:** 256-bit SSL encryption on all customer data pipelines.
+- **Data Protection:** Fully compliant with India's Digital Personal Data Protection (DPDP) Act 2023. Customer data is processed solely for verified financial match-making and never sold to unauthorized third parties without explicit consent.
+- **Document Locker:** Client-side encrypted e-KYC document storage for DigiLocker Aadhaar XML and PAN verification.

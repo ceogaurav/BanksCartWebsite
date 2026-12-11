@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function NoCIBILLoanTricks() {
-  const canonicalUrl = "https://www.bankscart.com/blog/No-CIBIL-Loan-Tricks";
+  const canonicalUrl = "https://www.bankscart.com/blog/no-cibil-loan-tricks";
   const articleTitle = "How to Secure Loans with Low or No CIBIL Score in India (2026 Guide)";
   const articleDesc = "Complete 2026 guide for New-to-Credit (NTC) and low-CIBIL borrowers: discover legitimate ways to get funds via FD-backed loans, gold loans, co-signers, and RBI-registered NBFCs.";
 

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function LoanEligibilityTricks() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Loan-Eligibility-Tricks";
+  const canonicalUrl = "https://www.bankscart.com/blog/loan-eligibility-tricks";
   const articleTitle = "9 Hidden Tricks to Boost Your Loan Eligibility Fast (2026 Guide)";
   const articleDesc = "Insider banking guide: 9 proven tactics to instantly maximize your loan sanction amount, optimize FOIR, leverage soft inquiries, and negotiate prime interest rates.";
 

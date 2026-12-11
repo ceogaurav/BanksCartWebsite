@@ -443,7 +443,7 @@ const Header: React.FC<HeaderProps> = ({ openApplyModal, openEligibilityModal, o
                                   <HomeIcon className="w-3.5 h-3.5" /> Residential Mortgages
                                 </h4>
                                 <div className="flex flex-col gap-2 text-xs font-semibold text-slate-600">
-                                  <Link to="/loans/home" className="hover:text-[#1E3A8A] transition-colors">Home Loan Overview</Link>
+                                  <Link to="/loans/home-loan" className="hover:text-[#1E3A8A] transition-colors">Home Loan Overview</Link>
                                   <Link to="/loans/home-loan-balance-transfer" className="hover:text-[#1E3A8A] transition-colors">Home Loan Balance Transfer</Link>
                                   <Link to="/plot-construction-loan" className="hover:text-[#1E3A8A] transition-colors">Plot & Construction Loan</Link>
                                   <Link to="/home-loan-compare" className="hover:text-[#1E3A8A] transition-colors">Compare 30+ Home Loan Rates</Link>

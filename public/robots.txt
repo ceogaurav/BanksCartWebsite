@@ -1,15 +1,70 @@
 # robots.txt for https://www.bankscart.com
 # Verified Technical SEO & Crawl Budget Optimization
 
+# 1. Global Crawlers (Googlebot, Bingbot, DuckDuckBot, etc.)
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /profile/
+Disallow: /dashboard/
+Disallow: /auth/
 
-# Exclude dynamic query parameters, search URLs, API endpoints, and authenticated routes
-Disallow: /*?*
+# 2. AI Search & Answer Engine Bots (GEO / AEO Discovery)
+User-agent: GPTBot
+Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /profile/
 
-# Primary Sitemap Index (Segmented across core, loans, cards, banking, blogs, and services)
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /profile/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /profile/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /profile/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /profile/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /profile/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /profile/
+
+# 3. LLM Knowledge Manifests (https://llmstxt.org/)
+# LLMs-Text: https://www.bankscart.com/llms.txt
+# LLMs-Full: https://www.bankscart.com/llms-full.txt
+
+# 4. XML Sitemap Indexes
 Sitemap: https://www.bankscart.com/sitemap.xml
-Sitemap: https://www.bankscart.com/sitemap-index.xml

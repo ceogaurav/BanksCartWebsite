@@ -1,12 +1,13 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Calculator, TrendingUp, PieChart, BarChart3, CheckCircle, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Calculator, TrendingUp, PieChart, BarChart3, CheckCircle, ArrowRight, ShieldCheck, Code } from 'lucide-react';
 import { calculateEMI, calculateTotalAmount, calculateTotalInterest, formatCurrency } from '../../utils/calculations';
 
 // Assuming you have a Button component in common
 import Button from '../../components/common/Button';
 import Breadcrumb from '../../components/Breadcrumb';
+import EmbedModal from '../../components/common/EmbedModal';
 
 // Define the props for this component, including the modal open functions
 interface PersonalLoanEMIProps {
@@ -15,6 +16,7 @@ interface PersonalLoanEMIProps {
 }
 
 const PersonalLoanEMI: React.FC<PersonalLoanEMIProps> = ({ openApplyModal, openEligibilityModal }) => {
+  const [isEmbedModalOpen, setIsEmbedModalOpen] = useState(false);
   // Local immediate slider display values (for 60fps instant UI updates)
   const [displayPrincipal, setDisplayPrincipal] = useState(500000);
   const [displayRate, setDisplayRate] = useState(12);
@@ -200,7 +202,25 @@ const PersonalLoanEMI: React.FC<PersonalLoanEMIProps> = ({ openApplyModal, openE
         <p className="text-sm text-gray-600 mt-2 max-w-2xl mx-auto">
           Simulate monthly repayment obligations, evaluate interest schedules from 10.25% p.a., and compare pre-approved loan offers from 30+ RBI-regulated lenders.
         </p>
+        <div className="flex justify-center mt-3">
+          <button
+            type="button"
+            onClick={() => setIsEmbedModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-full transition-all border border-slate-200 cursor-pointer shadow-2xs hover:shadow-xs"
+          >
+            <Code className="w-3.5 h-3.5 text-blue-600" />
+            <span>Embed Calculator on Your Site</span>
+          </button>
+        </div>
       </div>
+
+      <EmbedModal
+        isOpen={isEmbedModalOpen}
+        onClose={() => setIsEmbedModalOpen(false)}
+        title="Personal Loan EMI Calculator"
+        embedUrl="https://www.bankscart.com/embed/personal-loan-emi-calculator"
+        canonicalUrl="https://www.bankscart.com/personal-loan-emi-calculator"
+      />
 
           <div className="bg-white p-8 rounded-xl shadow-lg grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Input Controls */}

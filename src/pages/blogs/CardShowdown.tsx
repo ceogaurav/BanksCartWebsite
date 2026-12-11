@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function CardShowdown() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Card-Showdown";
+  const canonicalUrl = "https://www.bankscart.com/blog/card-showdown";
   const articleTitle = "Debit Card vs. Credit Card: The Ultimate Financial Showdown (2026)";
   const articleDesc = "Debit card vs credit card: discover why credit cards offer superior fraud protection, 50-day interest-free float, and CIBIL growth, while avoiding revolving interest traps.";
 

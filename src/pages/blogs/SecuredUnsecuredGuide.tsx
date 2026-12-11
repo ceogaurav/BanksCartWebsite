@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function SecuredUnsecuredGuide() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Secured-Unsecured-Guide";
+  const canonicalUrl = "https://www.bankscart.com/blog/secured-unsecured-guide";
   const articleTitle = "Secured vs. Unsecured Loans: Complete Risk & Rate Guide (2026)";
   const articleDesc = "Detailed 2026 comparison between secured and unsecured loans in India: evaluate interest rate differentials (8.5% vs 11%+), collateral risks, loan limits, and CIBIL impact.";
 

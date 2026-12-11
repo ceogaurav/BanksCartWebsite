@@ -1,0 +1,33 @@
+STATUS: DRAFT / NOT APPROVED FOR SENDING — STRICTLY ON HOLD PENDING EXECUTIVE AUTHORIZATION
+TARGET PUBLICATION: Mint (Mint Money / Personal Finance)
+BEAT: Personal Finance, Mortgages & Borrowing Relief
+DATA ANCHOR: Month-by-Month Amortization Simulation (Python Audited)
+
+SUBJECT: Mint Money Pitch: The exact math on the "One-Extra-EMI" rule for ₹50L home loans
+
+Dear [Journalist Name],
+
+Your personal finance columns in Mint Money consistently provide retail borrowers with rigorous, mathematically verified strategies.
+
+Following the cumulative 250 bps rate hikes between 2022 and 2023, many Indian homeowners who took 20-year floating home loans are facing tenures that extended well into retirement horizons where monthly EMIs were kept constant.
+
+BanksCart's Financial Research Group ran an exact month-by-month amortization audit on a median ₹50 Lakh loan (8.35% baseline rate) using our double-precision simulation engine to evaluate relief mechanisms:
+1. The One-Extra-EMI Reality: 
+   - Strategy A (Paying one additional EMI in Month 12 each year) reduces loan tenure from 240 months to 199 months—shaving off 41 months and saving ₹11,18,242.64 in compound interest.
+   - Strategy B (Adding 1/12th extra EMI every month) reduces tenure to 197 months—saving 43 months and ₹11,83,952.18 in interest due to immediate monthly principal reduction.
+2. The 110 bps Refinance Calculation: Transferring from a standard/non-prime tier (9.45%) to an ultra-prime bank EBLR (8.35%) saves ₹3,525.78 every month and ₹8,46,186.97 in lifetime interest over 20 years.
+3. Statutory Zero Prepayment: Highlighting RBI's mandate (`DBR.Dir.No.84/13.03.00/2015-16`) that strictly prohibits foreclosure/prepayment charges on all floating-rate individual home loans.
+
+We have structured these verified models into an interactive calculator that Mint readers can run with their own loan numbers.
+
+The full audit and reproducible Python scripts are documented at:
+https://www.bankscart.com/research
+
+Could I share the complete mathematical exhibits and arrange a brief Q&A with our research team for Mint Money?
+
+Best regards,
+
+BanksCart Financial Research Group
+Corporate Communications Desk
+press@bankscart.com | https://www.bankscart.com/research
+New Delhi, India

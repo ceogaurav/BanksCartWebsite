@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function BestCreditCards() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Best-Credit-Cards";
+  const canonicalUrl = "https://www.bankscart.com/blog/best-credit-cards";
   const articleTitle = "15 Best Credit Cards in India (2026): Cashback, Travel & Lifetime Free Compared";
   const articleDesc = "Complete 2026 review of India's top 15 credit cards: compare HDFC Millennia, SBI Cashback, Amazon Pay ICICI, Axis Atlas, and Tata Neu Infinity for maximum reward returns.";
 

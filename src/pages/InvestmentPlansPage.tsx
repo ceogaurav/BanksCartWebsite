@@ -194,7 +194,7 @@ const InvestmentPlansPage: React.FC<InvestmentPlansPageProps> = ({ openApplyModa
           name="description" 
           content="Discover top investment plans in India for Retirement (FIRE), Child Higher Education, Home Purchase, and Tax Saving. Calculate monthly SIP targets for life milestones." 
         />
-        <link rel="canonical" href="https://bankscart.com/investment/more-plans" />
+        <link rel="canonical" href="https://www.bankscart.com/investment/more-plans" />
       </Helmet>
 
       {/* Breadcrumb Navigation */}

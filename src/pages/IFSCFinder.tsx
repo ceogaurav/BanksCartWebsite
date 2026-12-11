@@ -458,8 +458,8 @@ export default function IFSCFinder() {
     : `Search verified RBI IFSC codes for all 1,500+ Indian banks. Find branch address, MICR code, NEFT/RTGS/IMPS timings, and contact numbers across Mumbai, Delhi, Bengaluru, and all Indian cities.`;
 
   const canonicalUrl = branchDetails
-    ? `https://bankscart.com/resources/ifsc-finder/${branchDetails.IFSC}`
-    : `https://bankscart.com/resources/ifsc-finder`;
+    ? `https://www.bankscart.com/resources/ifsc-finder/${branchDetails.IFSC}`
+    : `https://www.bankscart.com/resources/ifsc-finder`;
 
   // Schema.org Structured Data
   const jsonLdSchema = branchDetails

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function HealthInsuranceBlog() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Health-Insurance-Blog";
+  const canonicalUrl = "https://www.bankscart.com/blog/health-insurance-blog";
   const articleTitle = "Best Health Insurance Plans in India 2026: Coverage, IRDAI Rules & Plans";
   const articleDesc = "Complete 2026 guide to health insurance in India: compare HDFC ERGO, Care, and Niva Bupa. Learn new IRDAI rules (3-year PED waiting, zero room rent capping), and Section 80D tax savings.";
 

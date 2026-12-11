@@ -1,0 +1,29 @@
+STATUS: DRAFT / NOT APPROVED FOR SENDING — STRICTLY ON HOLD PENDING EXECUTIVE AUTHORIZATION
+TARGET PUBLICATION: Inc42 (Fintech & Digital Lending Desk)
+BEAT: Digital Public Infrastructure, Account Aggregators & Retail Credit
+DATA ANCHOR: Sahamati & NPCI Ecosystem Metrics & BanksCart Portal Insights
+
+SUBJECT: Story Pitch: Where Account Aggregator speeds up mortgage refinancing (and where paper still rules)
+
+Dear [Journalist Name],
+
+I enjoyed your recent coverage of how India's Digital Public Infrastructure (DPI) and Account Aggregator (AA) ecosystem are maturing across retail fintech.
+
+While digital lending has transformed unsecured personal credit, mortgage refinancing presents a unique technological contrast that the BanksCart Financial Research Group recently investigated across 14,280 anonymized user refinancing journeys.
+
+Key insights for Inc42 readers:
+• Digital Appraisal Speed: With Account Aggregator consent, salaried borrowers now complete digital income verification and in-principle eligibility appraisal in under 15 minutes, down from 3–5 business days of manual bank statement collection. Over 71% of refinancing applicants hold CIBIL scores ≥750.
+• The Physical Bottleneck: Despite digital front-ends, full mortgage balance transfer disbursement still requires 7 to 12 business days in Indian banking due to non-digital requirements: physical original title deed retrieval (List of Documents / LOD) from the existing lender and local sub-registrar non-encumbrance certificate (NEC) searches.
+• Digital Prepayment Automation: Tech-savvy borrowers are leveraging e-NACH and UPI AutoPay to schedule automated micro-prepayments of ₹2,500–₹5,000 monthly, shortening 20-year mortgage tenures by up to 3 to 4 years.
+
+The complete research monograph and digital lending ecosystem overview are available at:
+https://www.bankscart.com/research
+
+Would you be interested in exploring a feature on the operational realities of digital mortgage refinancing for Inc42?
+
+Warm regards,
+
+BanksCart Financial Research Group
+Corporate Communications Desk
+press@bankscart.com | https://www.bankscart.com/research
+New Delhi, India

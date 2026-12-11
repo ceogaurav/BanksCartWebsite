@@ -253,7 +253,7 @@ const calculateMinimumPaymentSimulation = (
     months++;
     const interest = remaining * monthlyRate;
     totalInterest += interest;
-    const minDue = Math.max(500, Math.max(remaining * 0.05, interest + remaining * 0.01));
+    let minDue = Math.max(500, Math.max(remaining * 0.05, interest + remaining * 0.01));
 
     if (minDue >= remaining + interest) {
       minDue = remaining + interest;

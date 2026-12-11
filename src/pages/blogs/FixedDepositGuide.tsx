@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function FixedDepositGuide() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Fixed-Deposit-Guide";
+  const canonicalUrl = "https://www.bankscart.com/blog/fixed-deposit-guide";
   const articleTitle = "Fixed Deposit Interest Rates 2026: Best FD Plans in India Compared";
   const articleDesc = "Complete 2026 guide to fixed deposits in India: compare FD rates up to 9.00% across top public banks, private lenders, Small Finance Banks, and AAA-rated corporate NBFCs.";
 

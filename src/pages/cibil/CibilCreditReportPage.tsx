@@ -258,7 +258,7 @@ const CibilCreditReportPage: React.FC = () => {
           name="description" 
           content="Check your free CIBIL credit score online with zero impact on your rating. Compare TransUnion CIBIL, Experian, Equifax & CRIF scores with monthly auto-refreshes." 
         />
-        <link rel="canonical" href="https://bankscart.com/cibil-credit-report" />
+        <link rel="canonical" href="https://www.bankscart.com/cibil-credit-report" />
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}
         </script>

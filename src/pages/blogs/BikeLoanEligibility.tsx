@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function BikeLoanEligibility() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Bike-Loan-Eligibility";
+  const canonicalUrl = "https://www.bankscart.com/blog/bike-loan-eligibility";
   const articleTitle = "Two-Wheeler & Bike Loan Eligibility: 2026 Instant Approval Guide";
   const articleDesc = "Complete 2026 guide to two-wheeler and superbike financing in India: minimum income criteria (₹12,000/mo), interest rates (starting 9.50%), EV subsidies, and 100% on-road funding.";
 

@@ -1,37 +1,77 @@
-import Head from "next/head";
 import React from "react";
+import { Helmet } from "react-helmet-async";
 
-export default function BlogMeta({ title, description, url, image, datePublished, author, tags = [] }: any) {
+export default function BlogMeta({ 
+  title, 
+  description, 
+  url, 
+  image, 
+  datePublished = "2026-01-15T09:00:00+05:30", 
+  dateModified = "2026-11-06T10:00:00+05:30",
+  author = "Raghav Singhal", 
+  authorRole = "Lead Financial Analyst",
+  tags = [] 
+}: any) {
+  const canonicalUrl = url.toLowerCase().replace(/\/$/, "");
+  const fullTitle = `${title} | BanksCart`;
+  const bannerImage = image || "https://www.bankscart.com/assets/images/bankscart-logo.png";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": canonicalUrl
+    },
     "headline": title,
-    "image": image ? [image] : undefined,
+    "image": [bannerImage],
     "datePublished": datePublished,
+    "dateModified": dateModified,
     "author": {
-      "@type": "Organization",
-      "name": author || "Bankscart"
+      "@type": "Person",
+      "name": author,
+      "jobTitle": authorRole,
+      "url": "https://www.bankscart.com/author/raghav-singhal"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Bankscart",
-      "logo": { "@type": "ImageObject", "url": "/logo.png" }
+      "name": "BanksCart",
+      "url": "https://www.bankscart.com/",
+      "logo": { 
+        "@type": "ImageObject", 
+        "url": "https://www.bankscart.com/assets/images/bankscart-logo.png" 
+      }
     },
-    "description": description
+    "description": description,
+    "keywords": tags.join(", ")
   };
 
   return (
-    <Head>
-      <title>{title} | Bankscart</title>
-      <meta name="description" content={description} />
-      <meta property="og:title" content={`${title} | Bankscart`} />
-      <meta property="og:description" content={description} />
-      {image && <meta property="og:image" content={image} />}
-      <meta property="og:url" content={url} />
-      <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
-      <meta name="twitter:site" content="@bankscart" />
-      <link rel="canonical" href={url} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    </Head>
+    <Helmet>
+      <title>{fullTitle}</title>
+      <meta data-rh="true" name="description" content={description} />
+      
+      {/* OpenGraph */}
+      <meta data-rh="true" property="og:title" content={fullTitle} />
+      <meta data-rh="true" property="og:description" content={description} />
+      <meta data-rh="true" property="og:image" content={bannerImage} />
+      <meta data-rh="true" property="og:url" content={canonicalUrl} />
+      <meta data-rh="true" property="og:type" content="article" />
+      
+      {/* Twitter Cards */}
+      <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+      <meta data-rh="true" name="twitter:site" content="@bankscart" />
+      <meta data-rh="true" name="twitter:title" content={fullTitle} />
+      <meta data-rh="true" name="twitter:description" content={description} />
+      <meta data-rh="true" name="twitter:image" content={bannerImage} />
+      
+      {/* Canonical */}
+      <link data-rh="true" rel="canonical" href={canonicalUrl} />
+      
+      {/* Article Schema */}
+      <script type="application/ld+json">
+        {JSON.stringify(jsonLd)}
+      </script>
+    </Helmet>
   );
 }

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function CarLoan100PercentFinance() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Car-Loan-100-Percent-Finance";
+  const canonicalUrl = "https://www.bankscart.com/blog/car-loan-100-percent-finance";
   const articleTitle = "100% Car Loan On-Road Financing: Truth, Terms & Approval Guide (2026)";
   const articleDesc = "Can you really get 100% on-road car finance with zero down payment in India? Discover the difference between ex-showroom and on-road funding, eligibility rules, and top banks.";
 

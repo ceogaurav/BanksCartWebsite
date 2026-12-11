@@ -76,9 +76,18 @@ export default function BorrowingSentimentReport2026() {
       {/* HEADER HERO */}
       <section className="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-blue-900">
         <div className="max-w-5xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-            Official Research Publication · Q1 2026 Edition
+          <div className="flex items-center gap-2 mb-6">
+            <a 
+              href="/research" 
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 hover:text-white transition-colors"
+            >
+              ← BanksCart Research Hub
+            </a>
+            <span className="text-blue-400/40">/</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+              Official Research Publication · Q1 2026 Edition
+            </div>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-6">

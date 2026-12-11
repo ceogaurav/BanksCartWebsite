@@ -195,7 +195,7 @@ const HealthInsurancePage: React.FC<HealthInsurancePageProps> = ({ openApplyModa
           name="description" 
           content="Compare comprehensive health insurance plans in India from Star Health, HDFC ERGO, Care, Niva Bupa & ICICI Lombard. 10,000+ cashless hospitals & up to ₹75,000 Section 80D tax savings." 
         />
-        <link rel="canonical" href="https://bankscart.com/insurance/health" />
+        <link rel="canonical" href="https://www.bankscart.com/insurance/health" />
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}
         </script>

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function TaxSavingGuide() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Tax-Saving-Guide";
+  const canonicalUrl = "https://www.bankscart.com/blog/tax-saving-guide";
   const articleTitle = "Best Ways to Save Tax in India: Old vs. New Regime Analysis (2026)";
   const articleDesc = "Complete FY 2025-26 / AY 2026-27 tax planning guide: Old vs New Tax Regime slabs, Section 80C, 80D health insurance, NPS 80CCD(1B), and home loan interest 24(b).";
 

@@ -219,7 +219,7 @@ const FixedDepositPage: React.FC<FixedDepositPageProps> = ({ openApplyModal }) =
           name="description" 
           content="Compare latest bank Fixed Deposit (FD) interest rates up to 9.50% p.a. for general public and senior citizens. Calculate maturity returns with DICGC ₹5 Lakh RBI safety guarantee." 
         />
-        <link rel="canonical" href="https://bankscart.com/investment/fixed-deposit" />
+        <link rel="canonical" href="https://www.bankscart.com/investment/fixed-deposit" />
       </Helmet>
 
       {/* Breadcrumb Navigation */}

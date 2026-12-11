@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function RisingInterestRates() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Rising-Interest-Rates";
+  const canonicalUrl = "https://www.bankscart.com/blog/rising-interest-rates";
   const articleTitle = "Rising Interest Rates: How Repo Rate Hikes Impact Borrowers (2026)";
   const articleDesc = "Understand how RBI Repo Rate decisions affect home, auto, and personal loan EMIs in India. Learn the danger of hidden tenure extensions and 5 strategies to beat rising interest.";
 

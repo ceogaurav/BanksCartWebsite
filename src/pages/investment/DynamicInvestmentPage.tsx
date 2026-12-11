@@ -116,7 +116,7 @@ const DynamicInvestmentPage: React.FC = () => {
     || INVESTMENT_PAGE_MAP[`${type}/${subPath}`]
     || generateFallbackContent(type, subPath);
 
-  const canonicalUrl = `https://bankscart.com${location.pathname}`;
+  const canonicalUrl = `https://www.bankscart.com${location.pathname}`;
 
   const schemaJsonLd = {
     "@context": "https://schema.org",
@@ -129,9 +129,9 @@ const DynamicInvestmentPage: React.FC = () => {
         "description": pageContent.intro,
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://bankscart.com/#website",
+          "@id": "https://www.bankscart.com/#website",
           "name": "BanksCart",
-          "url": "https://bankscart.com"
+          "url": "https://www.bankscart.com"
         }
       },
       {
@@ -141,19 +141,19 @@ const DynamicInvestmentPage: React.FC = () => {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://bankscart.com/"
+            "item": "https://www.bankscart.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Investments",
-            "item": "https://bankscart.com/investment"
+            "item": "https://www.bankscart.com/investment"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": readableCategory,
-            "item": `https://bankscart.com/investment/${type}/overview`
+            "item": `https://www.bankscart.com/investment/${type}/overview`
           },
           {
             "@type": "ListItem",

@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export default function VehicleFinancingGuide() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Vehicle-Financing-Guide";
+  const canonicalUrl = "https://www.bankscart.com/blog/vehicle-financing-guide";
   const articleTitle = "The Complete Vehicle Financing Guide: Four-Wheelers, Two-Wheelers & EVs (2026)";
   const articleDesc = "Master vehicle loans in India: comprehensive 2026 guide comparing new car, used car, and bike financing rates, RTO hypothecation removal, and electric vehicle incentives.";
 

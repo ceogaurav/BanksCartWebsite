@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function PMAY() {
-  const canonicalUrl = "https://www.bankscart.com/blog/PMAY";
+  const canonicalUrl = "https://www.bankscart.com/blog/pmay";
   const articleTitle = "Pradhan Mantri Awas Yojana (PMAY-U 2.0) 2026: Eligibility, Subsidy & Application Guide";
   const articleDesc = "Comprehensive guide to PMAY-U 2.0 and PMAY-Gramin: subsidy slabs up to ₹1.80 Lakhs, EWS/LIG/MIG income criteria, Interest Subsidy Scheme (ISS), and online status tracking.";
 

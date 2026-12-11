@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function LoanEligibilityTrick() {
-  const canonicalUrl = "https://www.bankscart.com/blog/Loan-Eligibility-Trick";
+  const canonicalUrl = "https://www.bankscart.com/blog/loan-eligibility-trick";
   const articleTitle = "10 Smart Ways to Reduce Your Personal Loan EMI Burden (2026 Guide)";
   const articleDesc = "Struggling with high monthly loan EMIs? Discover 10 legal, actionable ways to reduce your EMI burden, negotiate lower rates, transfer balances, and save lakhs.";
 

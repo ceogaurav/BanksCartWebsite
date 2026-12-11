@@ -50,7 +50,7 @@ const ResolveCibilDisputePage: React.FC = () => {
 
   const pageTitle = "How to Resolve Online CIBIL Disputes (Step-by-Step 2026) | BanksCart";
   const pageDescription = "Step-by-step guide to resolving CIBIL dispute online for free. Learn how to report incorrect loan accounts, remove delayed payment flags, escalate to RBI Ombudsman, and fix credit scores within 30 days.";
-  const canonicalUrl = "https://bankscart.com/cibil/how-to-resolve-cibil-dispute";
+  const canonicalUrl = "https://www.bankscart.com/cibil/how-to-resolve-cibil-dispute";
 
   const schemaJsonLd = {
     "@context": "https://schema.org",
@@ -63,9 +63,9 @@ const ResolveCibilDisputePage: React.FC = () => {
         "description": pageDescription,
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://bankscart.com/#website",
+          "@id": "https://www.bankscart.com/#website",
           "name": "BanksCart",
-          "url": "https://bankscart.com"
+          "url": "https://www.bankscart.com"
         }
       },
       {
@@ -75,13 +75,13 @@ const ResolveCibilDisputePage: React.FC = () => {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://bankscart.com/"
+            "item": "https://www.bankscart.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Credit Score",
-            "item": "https://bankscart.com/credit-score"
+            "item": "https://www.bankscart.com/credit-score"
           },
           {
             "@type": "ListItem",
